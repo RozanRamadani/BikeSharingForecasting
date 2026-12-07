@@ -1,8 +1,8 @@
 # Bike Sharing Forecasting
 
-> **Project Status:** **Milestones 1–4 Approved; Milestone 5 Technically Completed & Audited (59/59 Pytest Passing, Awaiting Final Approval)**
+> **Project Status:** **UAS Finalized (`feat/uas-finalization`) — `MinMaxScaler` Pipeline Verified, 12 Re-trained Model Bundles, Streamlit UI/UX Integrated, Academic Report Skeleton Ready, 78/78 Pytest Passing**
 >
-> This repository focuses exclusively on **Backend Development and Machine Learning Engineering** (frontend UI and academic reports/slides are developed separately by other team members). All backend pipelines—data acquisition, validation, EDA, leakage-free preprocessing/PCA, 12 trained model bundles across 6 scenarios × 2 horizons, forensic audit, and the [`src.api`](src/api.py) inference contract—are implemented and verified.
+> This repository contains the complete **Bike Sharing Forecasting** system for **UAS Praktikum Machine Learning 2026/2027**: leakage-free `MinMaxScaler` + `PCA` backend pipelines, 12 verified model bundles across 6 scenarios × 2 horizons (96 tuning trials), the [`src.api`](src/api.py) Python contract, an interactive **Streamlit UI/UX application** ([`app.py`](app.py)), automated unit/integration tests, and an academic report skeleton ([`docs/report/`](docs/report/README.md)).
 
 ---
 
@@ -33,7 +33,7 @@
 - **Chronological Splitting (80% / 20%, No Shuffling):**
   - **Training Split (80% / 584 rows):** further divided chronologically into **inner train (467 rows)** and **validation (117 rows)**.
   - **Testing Split (20% / 147 rows):** held out strictly for final unbiased evaluation.
-  - Transformers (`StandardScaler`, `PCA`) and target scalers are fitted **only on the training split**.
+  - Transformers (`MinMaxScaler`, `PCA`) and LSTM target scalers (`MinMaxScaler`) are fitted **only on the training split** per UAS module requirements.
 - **Included Artifacts & Reproduction Commands:**
   - `data/raw/day.csv`, `data/raw/Readme.txt`, and all **12 verified scenario model bundles** under `models/` are tracked directly in Git so downstream consumers can run `src.api` inference and `pytest` immediately after cloning without retraining.
   - Optional `data/raw/hour.csv` and transient `data/processed/` caches are excluded from Git via `.gitignore`.
@@ -71,8 +71,8 @@ Every scenario and horizon is evaluated on the chronological test split using:
 - **Testing / Inference Time** (seconds on CPU)
 
 By default, `get_best_model()`, `load_best_model()`, `predict_daily()`, and `predict_weekly()` select the best model using unbiased validation performance (**`selection_split="val"`**):
-- **Daily Default Best:** Scenario 4 — Stacked LSTM + PCA
-- **Weekly Default Best:** Scenario 2 — Stacked LSTM (No PCA)
+- **Daily Default Best:** Scenario 1 — Simple LSTM (No PCA) (`Val RMSE = 1,044.01`, `Test RMSE = 1,273.17`)
+- **Weekly Default Best:** Scenario 3 — Simple LSTM + PCA (`Val RMSE = 3,253.41`, `Test RMSE = 7,369.47`)
 
 ---
 
@@ -132,28 +132,37 @@ BikeSharingForecasting/
 
 ---
 
-## 6. Installation & Environment Setup (Windows PowerShell, CPU-Only)
+## 6. Installation, Running Streamlit UI & Tests (Windows PowerShell, CPU-Only)
 
-- **Runtime:** Python **3.11** (64-bit, tested on Python `3.11.9`) on CPU-only hardware (tested on Intel Core i5-1235U, 24 GB RAM; no CUDA/GPU dependency). Ensure Microsoft Visual C++ Redistributable (2015–2022 x64) is installed for TensorFlow on Windows.
+- **Runtime:** Python **3.11 or 3.12** (64-bit, CPU-only; no CUDA/GPU dependency). Ensure Microsoft Visual C++ Redistributable (2015–2022 x64) is installed for TensorFlow on Windows.
 
 1. **Clone the repository and navigate to the project root:**
    ```powershell
    git clone https://github.com/RozanRamadani/BikeSharingForecasting.git
    cd BikeSharingForecasting
    ```
-2. **Create and activate a Python 3.11 virtual environment:**
+2. **Create and activate a virtual environment:**
    ```powershell
-   & "<path-to-python311>\python.exe" -m venv .venv
+   python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
-3. **Upgrade `pip` inside `.venv` and install CPU-only dependencies:**
+3. **Install CPU-only backend, ML, and Streamlit UI dependencies:**
    ```powershell
    python -m pip install --upgrade pip
    pip install -r requirements.txt
    ```
-4. **Verify CPU-only imports:**
+4. **Launch the Streamlit UI/UX web application:**
    ```powershell
-   python -c "import tensorflow as tf, sklearn, pandas, numpy, matplotlib, seaborn, yaml, pytest; print('TF:', tf.__version__, 'GPUs:', tf.config.list_physical_devices('GPU'))"
+   streamlit run app.py
+   ```
+   The web interface provides four pages integrated directly with `src.api`:
+   - **Dashboard:** Project overview, UCI dataset stats, historical trend chart, and 6-scenario summary.
+   - **Prediksi:** Daily (`t+1`) & Weekly (`sum t+1..t+7`) forecasting across Scenarios 1–6 via historical simulation, chronological test backtesting, or custom CSV upload.
+   - **Evaluasi Model:** Complete MSE, RMSE, MAE, MAPE, sMAPE, training time, testing time tables, interactive comparisons, and PCA impact analysis.
+   - **Rekomendasi Model Terbaik:** Unbiased validation-based (`selection_split="val"`) recommendations separately for Daily and Weekly horizons.
+5. **Run the full automated verification suite (`pytest`):**
+   ```powershell
+   python -m pytest -v
    ```
 
 ---
@@ -213,7 +222,13 @@ Run the full automated verification suite from the project root:
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Latest verified suite status: **`59 passed`** across all 6 test modules (`test_environment.py`, `test_data_and_config.py`, `test_preprocessing.py`, `test_models_and_experiments.py`, `test_milestone4_audit.py`, and `test_inference_and_api.py`).
+Latest verified suite status: **`78 passed`** across all 7 test modules (`test_environment.py`, `test_data_and_config.py`, `test_preprocessing.py`, `test_models_and_experiments.py`, `test_milestone4_audit.py`, `test_inference_and_api.py`, and `test_ui_integration.py` including Streamlit `AppTest`).
+
+### Academic Report & Handover Documentation
+- Academic report skeleton (BAB I–V): [`docs/report/README.md`](docs/report/README.md)
+- Experiment log & metrics summary: [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md)
+- Change history: [`CHANGELOG.md`](CHANGELOG.md)
+- Team handover guide: [`HANDOVER.md`](HANDOVER.md)
 
 ---
 

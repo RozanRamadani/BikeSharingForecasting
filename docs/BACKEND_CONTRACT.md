@@ -1,8 +1,8 @@
 # Backend Integration Contract (`src.api`)
 
-> **Status:** **Implemented & Verified (Milestone 5 — Ready for Frontend Integration)**
+> **Status:** **Implemented, Finalized & Integrated with Streamlit UI (`MinMaxScaler`)**
 >
-> All nine public backend integration functions are implemented in `src.api`, tested end-to-end against persisted Milestone 4 bundles (`models/`), and verified to return predictions exclusively on the **original `cnt` scale** (never normalized Z-scores).
+> All nine public backend integration functions are implemented in `src.api`, tested end-to-end against persisted `MinMaxScaler` model bundles (`models/`), integrated into `app.py` via `src/ui_service.py`, and verified to return predictions exclusively on the **original `cnt` scale** (never normalized `[0, 1]` values).
 
 ---
 
@@ -67,7 +67,7 @@ def preprocess_data(
     weather_forecast: pd.DataFrame | None = None,
 ) -> dict[str, Any]:
 ```
-- **Behavior:** Executes chronological split (`467` inner train / `117` val / `147` test), drops `instant`, `casual`, `registered`, fits imputers/encoder/`StandardScaler`/optional `PCA` strictly on Inner Train, and builds aligned 3D LSTM sequences and 2D Random Forest features.
+- **Behavior:** Executes chronological split (`467` inner train / `117` val / `147` test), drops `instant`, `casual`, `registered`, fits imputers/encoder/`MinMaxScaler`/optional `PCA` strictly on Inner Train, and builds aligned 3D LSTM sequences and 2D Random Forest features.
 
 ### 3.4 `run_experiments`
 ```python
@@ -100,7 +100,7 @@ def get_best_model(
     config_path: str | Path = "configs/default.yaml",
 ) -> dict[str, Any]:
 ```
-- **Behavior:** Ranks evaluated scenarios for `horizon`. Defaults to **`selection_split="val"`** (`selection_basis="unbiased_validation_selection"`), selecting **Scenario 4 (Stacked LSTM + PCA)** for Daily (`Val RMSE = 1096.25`) and **Scenario 2 (Stacked LSTM, No PCA)** for Weekly (`Val RMSE = 4406.11`). Pass `selection_split="test"` only for explicit retrospective evaluation (`Scenario 3` Daily, `Scenario 1` Weekly).
+- **Behavior:** Ranks evaluated scenarios for `horizon`. Defaults to **`selection_split="val"`** (`selection_basis="unbiased_validation_selection"`), selecting **Scenario 1 (Simple LSTM, No PCA)** for Daily (`Val RMSE = 1044.01`) and **Scenario 3 (Simple LSTM + PCA)** for Weekly (`Val RMSE = 3253.41`). Pass `selection_split="test"` only for explicit retrospective evaluation (`Scenario 1` Daily, `Scenario 1` Weekly).
 
 ### 3.7 `load_best_model`
 ```python

@@ -1,6 +1,6 @@
 # Modeling, Tuning & 6-Scenario Evaluation Documentation
 
-> **Status:** Implemented, Tuned, Evaluated, and Persisted (Milestone 4)  
+> **Status:** Implemented, Tuned, Evaluated, and Persisted (Finalized with **MinMaxScaler** per UAS Module)  
 > **Academic Note:** The 6-scenario combination below remains the group's **initial proposed design** and requires **administrative confirmation from the course lecturer/coordinator**.
 
 ---
@@ -19,7 +19,7 @@
 ## 2. Target Scaling & Fair Evaluation Design
 
 - **Target Scaling Decision:**
-  - **Simple LSTM & Stacked LSTM:** Uses `TargetScaler` (`StandardScaler` fitted **exclusively on `y_train`**, applied to `y_train` and `y_val`, never `y_test`). All predictions are inverse-transformed back to the original `cnt` scale before computing MSE, RMSE, MAE, MAPE, and sMAPE.
+  - **Simple LSTM & Stacked LSTM:** Uses `TargetScaler` (`MinMaxScaler(feature_range=(0.0, 1.0), clip=False)` fitted **exclusively on `y_train`**, applied to `y_train` and `y_val`, never `y_test`). All predictions are inverse-transformed back to the original `cnt` scale before computing MSE, RMSE, MAE, MAPE, and sMAPE.
   - **Random Forest Regressor:** Uses original unscaled `cnt` targets directly (scale-invariant tree splits).
 - **Fair Representation Disclosure:**
   - All 6 scenarios share the exact same dataset (`day.csv`), chronological split (`467 / 117 / 147`), causal feature engineering rules, and identical Daily (`439 / 117 / 147`) & Weekly (`433 / 111 / 141`) target indices.
@@ -29,7 +29,7 @@
 
 ## 3. Controlled Hyperparameter Tuning (`configs/experiments.yaml`)
 
-All hyperparameter selection was performed **strictly on Validation RMSE** (original `cnt` scale) with `random_seed=42` on CPU (`Intel Core i5-1235U`, TensorFlow CPU `2.18.1`). Test data was never accessed during tuning.
+All hyperparameter selection was performed **strictly on Validation RMSE** (original `cnt` scale) with `random_seed=42` on CPU (`TensorFlow 2.21.0`, `scikit-learn 1.9.1`). Test data was never accessed during tuning.
 
 ### Search Spaces (Predefined Curated Candidate Lists)
 Rather than an exhaustive Cartesian grid search (`16 / 36 / 324` combinations), each scenario–horizon run evaluated a **predefined curated list of candidate configurations** defined explicitly in `configs/experiments.yaml` (identical across Daily and Weekly horizons, and across both No-PCA and PCA variants) to keep CPU-only tuning tractable (`24 + 24 + 48 = 96` total tuning trials across all `12` runs). Full audit details are documented in [`docs/MILESTONE_4_AUDIT.md`](MILESTONE_4_AUDIT.md):
@@ -39,29 +39,29 @@ Rather than an exhaustive Cartesian grid search (`16 / 36 / 324` combinations), 
 
 ---
 
-## 4. Actual Evaluation Results (12 Model–Horizon Combinations)
+## 4. Actual Evaluation Results (`MinMaxScaler`, 12 Model–Horizon Combinations)
 
 ### 4.1 Daily Forecasting (`cnt[t + 1]`, Test `n = 147`)
 
 | Scen. | Model | PCA | Best Hyperparameters | Train RMSE | Val RMSE | Test MSE | Test RMSE | Test MAE | Test MAPE | Test sMAPE | Train (s) | Infer (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Simple LSTM | No | `units=64, drop=0.2, lr=0.001, bs=16 (best_ep=2)` | 866.38 | 1150.84 | 2,207,307.84 | 1485.70 | 1201.47 | 210.10% | 24.37% | 3.72 | 0.0681 |
-| 2 | Stacked LSTM | No | `units=[64,32], drop=0.2, lr=0.001, bs=16 (best_ep=20)` | 751.19 | 1132.15 | 2,377,015.19 | 1541.76 | 1217.68 | 219.24% | 24.74% | 11.52 | 0.0710 |
-| **3** | **Simple LSTM** | **Yes** | `units=64, drop=0.2, lr=0.003, bs=32 (best_ep=14)` | 659.48 | 1109.50 | **2,158,678.61** | **1469.24** | 1219.08 | 183.75% | 24.87% | 4.90 | 0.0696 |
-| 4 | Stacked LSTM | Yes | `units=[64,32], drop=0.2, lr=0.001, bs=16 (best_ep=33)` | 670.51 | 1096.25 | 2,217,353.57 | 1489.08 | **1199.15** | 207.46% | 24.70% | 14.62 | 0.1006 |
-| 5 | Random Forest | No | `n_est=200, depth=None, split=10, leaf=4, feat=sqrt` | 568.82 | 1421.76 | 2,708,775.83 | 1645.84 | 1424.83 | 190.62% | 28.38% | 0.25 | 0.0645 |
-| 6 | Random Forest | Yes | `n_est=100, depth=10, split=5, leaf=2, feat=0.7` | 420.60 | 1497.03 | 3,372,802.36 | 1836.52 | 1592.88 | 182.52% | 31.53% | 0.12 | 0.0308 |
+| **1** | **Simple LSTM** | **No** | `units=64, drop=0.2, lr=0.001, bs=16 (best_ep=46)` | 740.91 | **1044.01** | **1,620,964.49** | **1273.17** | **951.62** | 211.75% | **20.13%** | 15.20 | 0.0948 |
+| 2 | Stacked LSTM | No | `units=[64,32], drop=0.2, lr=0.001, bs=32 (best_ep=26)` | 797.85 | 1076.94 | 2,224,116.84 | 1491.35 | 1177.33 | 219.05% | 24.11% | 11.86 | 0.0968 |
+| 3 | Simple LSTM | Yes | `units=64, drop=0.2, lr=0.003, bs=32 (best_ep=22)` | 718.21 | 1060.38 | 1,825,749.23 | 1351.20 | 1043.68 | 221.62% | 21.67% | 6.83 | 0.0942 |
+| 4 | Stacked LSTM | Yes | `units=[64,32], drop=0.3, lr=0.003, bs=16 (best_ep=15)` | 801.43 | 1080.50 | 2,081,046.64 | 1442.58 | 1121.67 | 221.26% | 23.10% | 11.96 | 0.0903 |
+| 5 | Random Forest | No | `n_est=200, depth=None, split=10, leaf=4, feat=sqrt` | 568.88 | 1421.77 | 2,708,975.85 | 1645.90 | 1424.89 | **190.62%** | 28.38% | 0.25 | 0.0494 |
+| 6 | Random Forest | Yes | `n_est=200, depth=6, split=5, leaf=2, feat=1.0` | 577.31 | 1146.72 | 2,664,028.44 | 1632.19 | 1287.57 | 207.62% | 25.45% | 0.27 | **0.0467** |
 
 ### 4.2 Weekly Forecasting (`sum(cnt[t + 1 : t + 8])`, Test `n = 141`)
 
 | Scen. | Model | PCA | Best Hyperparameters | Train RMSE | Val RMSE | Test MSE | Test RMSE | Test MAE | Test MAPE | Test sMAPE | Train (s) | Infer (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Simple LSTM** | **No** | `units=64, drop=0.2, lr=0.003, bs=32 (best_ep=14)` | 2693.15 | 4609.02 | **67,752,421.23** | **8231.19** | **6700.70** | **22.00%** | **18.14%** | 4.96 | 0.0690 |
-| 2 | Stacked LSTM | No | `units=[64,32], drop=0.2, lr=0.001, bs=32 (best_ep=11)` | 2310.09 | 4406.11 | 77,740,358.05 | 8817.05 | 7392.99 | 23.42% | 19.84% | 8.20 | 0.0817 |
-| 3 | Simple LSTM | Yes | `units=64, drop=0.2, lr=0.003, bs=32 (best_ep=41)` | 1687.37 | 4942.41 | 85,856,191.45 | 9265.86 | 8035.14 | 24.48% | 21.53% | 10.91 | 0.1118 |
-| 4 | Stacked LSTM | Yes | `units=[64,32], drop=0.2, lr=0.001, bs=16 (best_ep=10)` | 2838.35 | 4753.54 | 79,115,871.23 | 8894.71 | 7510.41 | 23.71% | 20.07% | 11.93 | 0.0924 |
-| 5 | Random Forest | No | `n_est=100, depth=10, split=5, leaf=2, feat=0.7` | 1234.97 | 7694.40 | 129,836,165.50 | 11394.57 | 10140.37 | 26.84% | 27.19% | 0.21 | 0.0632 |
-| 6 | Random Forest | Yes | `n_est=100, depth=6, split=2, leaf=1, feat=1.0` | 2037.83 | 7956.65 | 125,884,098.44 | 11219.81 | 9876.35 | 26.16% | 26.53% | 0.13 | 0.0409 |
+| 1 | Simple LSTM | No | `units=64, drop=0.2, lr=0.003, bs=32 (best_ep=21)` | 3261.68 | 3419.68 | **51,066,101.92** | **7146.05** | **5251.50** | **18.91%** | **14.83%** | 7.59 | 0.0889 |
+| 2 | Stacked LSTM | No | `units=[64,32], drop=0.3, lr=0.003, bs=16 (best_ep=2)` | 8472.60 | 3265.14 | 104,372,157.85 | 10216.27 | 8678.24 | 23.84% | 25.88% | 7.57 | 0.0997 |
+| **3** | **Simple LSTM** | **Yes** | `units=64, drop=0.1, lr=0.001, bs=32 (best_ep=16)` | 2839.81 | **3253.41** | 54,309,020.90 | 7369.47 | 5782.44 | 19.73% | 16.16% | 6.59 | 0.0986 |
+| 4 | Stacked LSTM | Yes | `units=[64,32], drop=0.3, lr=0.003, bs=16 (best_ep=5)` | 6091.05 | 3295.73 | 56,250,182.45 | 7500.01 | 6201.83 | 19.98% | 17.29% | 8.48 | 0.1112 |
+| 5 | Random Forest | No | `n_est=100, depth=10, split=5, leaf=2, feat=0.7` | 1234.75 | 7694.24 | 129,839,147.29 | 11394.70 | 10140.71 | 26.84% | 27.19% | 0.15 | **0.0322** |
+| 6 | Random Forest | Yes | `n_est=100, depth=6, split=2, leaf=1, feat=1.0` | 2079.92 | 5082.24 | 107,552,904.27 | 10370.77 | 8727.36 | 26.02% | 22.98% | **0.14** | 0.0364 |
 
 ---
 
@@ -69,16 +69,16 @@ Rather than an exhaustive Cartesian grid search (`16 / 36 / 324` combinations), 
 
 1. **Best Models (Unbiased Validation Selection vs. Retrospective Test Evaluation):**
    - **Unbiased Validation Selection (`argmin val_rmse`, default in `get_best_model`):**
-     - **Daily:** **Scenario 4 (Stacked LSTM + PCA)** (`Val RMSE = 1096.25`, `Test RMSE = 1489.08`, `Test MAE = 1199.15`).
-     - **Weekly:** **Scenario 2 (Stacked LSTM, No PCA)** (`Val RMSE = 4406.11`, `Test RMSE = 8817.05`, `Test MAE = 7392.99`).
+     - **Daily:** **Scenario 1 (Simple LSTM, No PCA)** (`Val RMSE = 1044.01`, `Test RMSE = 1273.17`, `Test MAE = 951.62`, `Test sMAPE = 20.13%`).
+     - **Weekly:** **Scenario 3 (Simple LSTM + PCA)** (`Val RMSE = 3253.41`, `Test RMSE = 7369.47`, `Test MAE = 5782.44`, `Test MAPE = 19.73%`, `Test sMAPE = 16.16%`).
    - **Retrospective Test Evaluation (`argmin test_rmse`, post-hoc comparison only):**
-     - **Daily:** **Scenario 3 (Simple LSTM + PCA)** achieved the lowest Test RMSE (`1469.24`, `Val RMSE = 1109.50`), closely followed by Scenario 1 (`1485.70`) and Scenario 4 (`1489.08`).
-     - **Weekly:** **Scenario 1 (Simple LSTM, No PCA)** achieved the lowest Test RMSE (`8231.19`, `Val RMSE = 4609.02`, `MAE = 6700.70`, `MAPE = 22.00%`, `sMAPE = 18.14%`).
-2. **Impact of PCA vs. Non-PCA:**
-   - On **Daily**, PCA slightly improved both LSTM models (Simple LSTM `-16.46` RMSE; Stacked LSTM `-52.68` RMSE) by compressing collinear features (`temp`/`atemp`, cyclical/calendar terms) from `29` to `13` dimensions, but degraded Random Forest (`+190.68` RMSE) because tree splits lose sharp axis-aligned thresholds on raw lag features (`cnt_origin`, `cnt_rolling_mean_7`).
-   - On **Weekly**, Non-PCA outperformed PCA for both Simple LSTM (`8231.19` vs `9265.86`) and Stacked LSTM (`8817.05` vs `8894.71`), whereas Random Forest with PCA was marginally better (`-174.76` RMSE) while still trailing LSTMs substantially due to tree extrapolation limits.
+     - **Daily:** **Scenario 1 (Simple LSTM, No PCA)** (`Test RMSE = 1273.17`).
+     - **Weekly:** **Scenario 1 (Simple LSTM, No PCA)** (`Test RMSE = 7146.05`, `Test MAE = 5251.50`, `Test MAPE = 18.91%`, `Test sMAPE = 14.83%`).
+2. **Impact of PCA vs. Non-PCA (`29` → `11` PCs, `95.72%` variance):**
+   - PCA consistently improved **Stacked LSTM** (`-48.76` Daily RMSE; `-2716.26` Weekly RMSE) and **Random Forest** (`-13.71` Daily RMSE; `-1023.93` Weekly RMSE) on both horizons by removing strong collinearity (`temp`/`atemp`, cyclical/calendar terms).
+   - On **Simple LSTM**, Non-PCA achieved slightly lower Test RMSE on both horizons, while **Simple LSTM + PCA** achieved the lowest Weekly Validation RMSE (`3253.41`) and cut Daily training time by more than half (`15.20s` → `6.83s`).
 3. **Overfitting & Distribution Shift:**
-   - Random Forest exhibits severe generalization gaps (`Test/Train RMSE` ratio `2.89–4.37` Daily; `5.51–9.23` Weekly) because the 2012 test period has a much higher mean `cnt` than Inner Train (`2011-01..2012-04`) and tree ensembles cannot extrapolate beyond observed training target leaves.
-   - LSTM models show moderate gaps (`1.71–2.23` Daily; `3.06–5.49` Weekly), controlled by `Dropout` and `EarlyStopping` on `val_loss`.
+   - Random Forest exhibits large generalization gaps (`Test/Train RMSE` ratio `2.83–2.89` Daily; `4.99–9.23` Weekly) because the 2012 test period has a much higher mean `cnt` than Inner Train (`2011-01..2012-04`) and tree ensembles cannot extrapolate beyond observed training leaves.
+   - LSTM models under `MinMaxScaler` generalize substantially better (`1.72–1.88` Daily; `1.21–2.60` Weekly), controlled by `Dropout` and `EarlyStopping` on `val_loss`.
 4. **Daily MAPE Spike Explanation:**
-   - Daily Test MAPE (`182.52%–219.24%`) is heavily inflated by extreme low-demand storm day `2012-10-29` (`cnt = 22`, Hurricane Sandy), which remains retained in test evaluation per anti-cherry-picking rules. Daily sMAPE (`24.37%–31.53%`) and Weekly MAPE (`22.00%–27.19%`) provide stable complementary percentage error views.
+   - Daily Test MAPE (`190.62%–221.62%`) is heavily inflated by extreme low-demand storm day `2012-10-29` (`cnt = 22`, Hurricane Sandy), retained per anti-cherry-picking rules. Daily sMAPE (`20.13%–28.38%`) and Weekly MAPE (`18.91%–26.84%`) provide stable complementary percentage error views.

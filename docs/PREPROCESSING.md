@@ -7,7 +7,7 @@
 
 ## 1. Chronological Data Splitting (`day.csv`, 731 Rows)
 
-All splitting occurs **strictly chronologically before any statistic-learning preprocessing** (`SimpleImputer`, `OneHotEncoder`, `StandardScaler`, `PCA`):
+All splitting occurs **strictly chronologically before any statistic-learning preprocessing** (`SimpleImputer`, `OneHotEncoder`, `MinMaxScaler`, `PCA`):
 
 | Split | Row Indices (Inclusive) | Row Count | Date Range | Role |
 |---|---|---|---|---|
@@ -61,11 +61,11 @@ All splitting occurs **strictly chronologically before any statistic-learning pr
 
 ## 4. Scaling & PCA Details (Fitted Exclusively on Inner Train Rows `14..466`)
 
-- **Standardization:** `StandardScaler` applied to all `29` imputed & encoded predictor columns (never applied to target `cnt` inside `FeaturePreprocessor`).
-- **PCA Configuration:** `PCA(n_components=0.95, svd_solver="full", random_state=42)` enabled for Scenarios **3, 4, and 6** only (never applied to `cnt`).
-- **Components Retained:** **`13`** components (reduced from `29` encoded features), capturing **`95.13%` (`0.951262`)** cumulative explained variance.
+- **Normalization (UAS Module Requirement):** `MinMaxScaler(feature_range=(0.0, 1.0))` applied to all `29` imputed & encoded predictor columns (fitted strictly on Inner Train; never applied to target `cnt` inside `FeaturePreprocessor`).
+- **PCA Configuration:** `PCA(n_components=0.95, svd_solver="full", random_state=42)` enabled for Scenarios **3, 4, and 6** only (applied right after `MinMaxScaler`, never applied to `cnt`).
+- **Components Retained:** **`11`** components (reduced from `29` encoded features), capturing **`95.72%` (`0.957204`)** cumulative explained variance.
 - **Per-Component Explained Variance Ratios:**
-  `[0.2899, 0.1175, 0.1088, 0.0901, 0.0800, 0.0733, 0.0481, 0.0396, 0.0349, 0.0298, 0.0150, 0.0126, 0.0116]`
+  `[0.2186, 0.1586, 0.1432, 0.1358, 0.1022, 0.0741, 0.0612, 0.0230, 0.0167, 0.0127, 0.0109]`
 - **Persisted Preprocessor Artifacts (`data/processed/preprocessors/`):**
   - `preprocessor_daily_no_pca.joblib`
   - `preprocessor_daily_pca.joblib`
@@ -82,7 +82,7 @@ Lookback window size: `L = 14` days (`[t - 13 .. t]`).
 |---|---|---|---|---|
 | 1 | Simple LSTM | No | `(439, 14, 29) / (117, 14, 29) / (147, 14, 29)` | `(433, 14, 29) / (111, 14, 29) / (141, 14, 29)` |
 | 2 | Stacked LSTM | No | `(439, 14, 29) / (117, 14, 29) / (147, 14, 29)` | `(433, 14, 29) / (111, 14, 29) / (141, 14, 29)` |
-| 3 | Simple LSTM | Yes | `(439, 14, 13) / (117, 14, 13) / (147, 14, 13)` | `(433, 14, 13) / (111, 14, 13) / (141, 14, 13)` |
-| 4 | Stacked LSTM | Yes | `(439, 14, 13) / (117, 14, 13) / (147, 14, 13)` | `(433, 14, 13) / (111, 14, 13) / (141, 14, 13)` |
+| 3 | Simple LSTM | Yes | `(439, 14, 11) / (117, 14, 11) / (147, 14, 11)` | `(433, 14, 11) / (111, 14, 11) / (141, 14, 11)` |
+| 4 | Stacked LSTM | Yes | `(439, 14, 11) / (117, 14, 11) / (147, 14, 11)` | `(433, 14, 11) / (111, 14, 11) / (141, 14, 11)` |
 | 5 | Random Forest | No | `(439, 29) / (117, 29) / (147, 29)` | `(433, 29) / (111, 29) / (141, 29)` |
-| 6 | Random Forest | Yes | `(439, 13) / (117, 13) / (147, 13)` | `(433, 13) / (111, 13) / (141, 13)` |
+| 6 | Random Forest | Yes | `(439, 11) / (117, 11) / (147, 11)` | `(433, 11) / (111, 11) / (141, 11)` |
