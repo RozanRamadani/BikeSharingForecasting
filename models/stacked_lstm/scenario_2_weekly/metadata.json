@@ -1,0 +1,464 @@
+{
+  "model": {
+    "name": "Stacked LSTM",
+    "family": "stacked_lstm",
+    "artifact_path": "models/stacked_lstm/scenario_2_weekly/model.keras",
+    "random_seed": 42,
+    "hyperparameters": {
+      "units": [
+        64,
+        32
+      ],
+      "num_layers": 2,
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 80,
+      "patience": 12,
+      "epochs_trained": 23,
+      "best_epoch": 11
+    },
+    "target_scaling": {
+      "method": "StandardScaler",
+      "fit_on": "y_train_only",
+      "mean": 26178.912240184756,
+      "scale": 7952.654185993378
+    }
+  },
+  "metrics": {
+    "mse": 77740358.05165626,
+    "rmse": 8817.049282592008,
+    "mae": 7392.98972349283,
+    "mape": 23.424374662382753,
+    "smape": 19.842639801421587,
+    "n_samples": 141,
+    "zero_actual_excluded_count": 0,
+    "train_time_sec": 8.203904299999522,
+    "inference_time_sec": 0.0817034000001513
+  },
+  "split_metrics": {
+    "train": {
+      "mse": 5336523.449246918,
+      "rmse": 2310.0916538628762,
+      "mae": 1817.885016548137,
+      "mape": 8.008355381385943,
+      "smape": 7.683942867419319,
+      "n_samples": 433,
+      "zero_actual_excluded_count": 0
+    },
+    "val": {
+      "mse": 19413772.858092505,
+      "rmse": 4406.106314887614,
+      "mae": 3461.059010477137,
+      "mape": 7.743600031094513,
+      "smape": 7.875890193450406,
+      "n_samples": 111,
+      "zero_actual_excluded_count": 0
+    },
+    "test": {
+      "mse": 77740358.05165626,
+      "rmse": 8817.049282592008,
+      "mae": 7392.98972349283,
+      "mape": 23.424374662382753,
+      "smape": 19.842639801421587,
+      "n_samples": 141,
+      "zero_actual_excluded_count": 0
+    }
+  },
+  "overfitting_summary": {
+    "val_to_train_rmse_ratio": 1.907329654007379,
+    "test_to_train_rmse_ratio": 3.8167530140409642,
+    "val_minus_train_rmse": 2096.0146610247375,
+    "test_minus_val_rmse": 4410.9429677043945
+  },
+  "scenario": {
+    "scenario_id": 2,
+    "model_type": "Stacked LSTM",
+    "use_pca": false,
+    "horizon": "weekly",
+    "split_strategy": "chronological_80_20",
+    "input_representation": "14-day sequence (14x29)",
+    "fair_comparison_note": "LSTM consumes 14-day 3D sequences while Random Forest consumes origin-t 2D engineered features (including causal lags & rolling means); both evaluate identical chronological targets and leakage rules.",
+    "academic_status": "Initial group proposal \u2014 pending lecturer/coordinator confirmation"
+  },
+  "preprocessing": {
+    "scaler": "StandardScaler",
+    "imputation_strategy": "median",
+    "input_columns": [
+      "yr",
+      "holiday",
+      "workingday",
+      "season",
+      "weathersit",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14"
+    ],
+    "numeric_columns": [
+      "yr",
+      "holiday",
+      "workingday",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14"
+    ],
+    "categorical_columns": [
+      "season",
+      "weathersit"
+    ],
+    "encoded_feature_names": [
+      "yr",
+      "holiday",
+      "workingday",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14",
+      "season_1.0",
+      "season_2.0",
+      "season_3.0",
+      "season_4.0",
+      "weathersit_1.0",
+      "weathersit_2.0",
+      "weathersit_3.0"
+    ],
+    "n_features_before_pca": 29,
+    "n_features_after_pca": 29,
+    "numeric_imputer_statistics": {
+      "yr": 0.0,
+      "holiday": 0.0,
+      "workingday": 1.0,
+      "mnth_sin": 0.49999999999999994,
+      "mnth_cos": 6.123233995736766e-17,
+      "weekday_sin": 0.0,
+      "weekday_cos": -0.22252093395631434,
+      "next_day_mnth_sin": 0.49999999999999994,
+      "next_day_mnth_cos": 6.123233995736766e-17,
+      "next_day_weekday_sin": 0.0,
+      "next_day_weekday_cos": -0.22252093395631434,
+      "next_day_is_weekend": 0.0,
+      "temp": 0.445833,
+      "atemp": 0.43875,
+      "hum": 0.634167,
+      "windspeed": 0.189067,
+      "cnt_origin": 3867.0,
+      "cnt_lag_1": 3855.0,
+      "cnt_lag_7": 3811.0,
+      "cnt_lag_14": 3761.0,
+      "cnt_rolling_mean_7": 3843.285714285714,
+      "cnt_rolling_mean_14": 3787.0714285714284
+    },
+    "numeric_scaler_mean": {
+      "yr": 0.2251655629139073,
+      "holiday": 0.02869757174392936,
+      "workingday": 0.6843267108167771,
+      "mnth_sin": 0.15933093716609223,
+      "mnth_cos": 0.050455643400774804,
+      "weekday_sin": 0.0031099594951421315,
+      "weekday_cos": 0.002480109937877972,
+      "next_day_mnth_sin": 0.1601389402649542,
+      "next_day_mnth_cos": 0.047440134783149124,
+      "next_day_weekday_sin": 0.0038780560588297054,
+      "next_day_weekday_cos": -0.0008851409887470892,
+      "next_day_is_weekend": 0.2847682119205298,
+      "temp": 0.4664781443708609,
+      "atemp": 0.4493612818984547,
+      "hum": 0.631553770419426,
+      "windspeed": 0.19606663929359827,
+      "cnt_origin": 3656.9205298013244,
+      "cnt_lag_1": 3649.3245033112585,
+      "cnt_lag_7": 3584.1743929359823,
+      "cnt_lag_14": 3510.0044150110375,
+      "cnt_rolling_mean_7": 3628.7508672343106,
+      "cnt_rolling_mean_14": 3590.6005991800694
+    },
+    "numeric_scaler_scale": {
+      "yr": 0.4176913120853372,
+      "holiday": 0.16695514703036676,
+      "workingday": 0.4647834589133614,
+      "mnth_sin": 0.7210183878351734,
+      "mnth_cos": 0.6724584484667853,
+      "weekday_sin": 0.7068833424739348,
+      "weekday_cos": 0.7073189643573204,
+      "next_day_mnth_sin": 0.7216045563221293,
+      "next_day_mnth_cos": 0.6718569920137148,
+      "next_day_weekday_sin": 0.7062187378654475,
+      "next_day_weekday_cos": 0.7079825361506942,
+      "next_day_is_weekend": 0.45130397450068394,
+      "temp": 0.1800595017656884,
+      "atemp": 0.16090921418291662,
+      "hum": 0.15140139819006812,
+      "windspeed": 0.07900945717286323,
+      "cnt_origin": 1399.1306123824465,
+      "cnt_lag_1": 1401.9055128228263,
+      "cnt_lag_7": 1400.6204059142804,
+      "cnt_lag_14": 1389.8193110688171,
+      "cnt_rolling_mean_7": 1225.357793004356,
+      "cnt_rolling_mean_14": 1187.415005266403
+    },
+    "pca_enabled": false,
+    "pca_variance_threshold": null,
+    "pca_n_components": null,
+    "pca_explained_variance_ratio": null,
+    "pca_cumulative_explained_variance": null,
+    "horizon": "weekly",
+    "horizon_steps": 7,
+    "window_size": 14,
+    "dropped_columns": [
+      "instant",
+      "casual",
+      "registered"
+    ],
+    "feature_groups": {
+      "calendar_at_origin": [
+        "yr",
+        "holiday",
+        "workingday",
+        "season",
+        "weathersit"
+      ],
+      "cyclical_at_origin": [
+        "mnth_sin",
+        "mnth_cos",
+        "weekday_sin",
+        "weekday_cos"
+      ],
+      "deterministic_next_day_calendar": [
+        "next_day_mnth_sin",
+        "next_day_mnth_cos",
+        "next_day_weekday_sin",
+        "next_day_weekday_cos",
+        "next_day_is_weekend"
+      ],
+      "historical_weather_at_origin": [
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed"
+      ],
+      "causal_target_history": [
+        "cnt_origin",
+        "cnt_lag_1",
+        "cnt_lag_7",
+        "cnt_lag_14",
+        "cnt_rolling_mean_7",
+        "cnt_rolling_mean_14"
+      ],
+      "optional_weather_forecast": []
+    },
+    "uses_future_actual_weather": false,
+    "uses_optional_weather_forecast": false,
+    "zero_humidity_masked_as_nan": 1,
+    "first_valid_feature_index": 14,
+    "fit_row_range_inclusive": [
+      14,
+      466
+    ],
+    "artifact_path": null,
+    "split_boundaries": {
+      "total_rows": 731,
+      "train_outer": {
+        "start_idx": 0,
+        "end_idx": 583,
+        "rows": 584,
+        "start_date": "2011-01-01",
+        "end_date": "2012-08-06"
+      },
+      "train_inner": {
+        "start_idx": 0,
+        "end_idx": 466,
+        "rows": 467,
+        "start_date": "2011-01-01",
+        "end_date": "2012-04-11"
+      },
+      "validation": {
+        "start_idx": 467,
+        "end_idx": 583,
+        "rows": 117,
+        "start_date": "2012-04-12",
+        "end_date": "2012-08-06"
+      },
+      "test": {
+        "start_idx": 584,
+        "end_idx": 730,
+        "rows": 147,
+        "start_date": "2012-08-07",
+        "end_date": "2012-12-31"
+      }
+    }
+  },
+  "tuning": {
+    "selected_on": "validation_rmse",
+    "tuning_time_sec": 65.47479170000042,
+    "trials": [
+      {
+        "trial": 1,
+        "params": {
+          "units": [
+            32,
+            16
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.001,
+          "batch_size": 16,
+          "epochs": 80
+        },
+        "val_rmse": 8717.932820128606,
+        "val_mae": 7613.540673405163,
+        "val_smape": 18.287781196246026,
+        "train_time_sec": 8.52941439999995,
+        "best_epoch": 11,
+        "epochs_trained": 23
+      },
+      {
+        "trial": 2,
+        "params": {
+          "units": [
+            32,
+            16
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.003,
+          "batch_size": 32,
+          "epochs": 80
+        },
+        "val_rmse": 7129.296819771923,
+        "val_mae": 5874.822785046979,
+        "val_smape": 13.838960534215161,
+        "train_time_sec": 10.850595599999906,
+        "best_epoch": 21,
+        "epochs_trained": 33
+      },
+      {
+        "trial": 3,
+        "params": {
+          "units": [
+            64,
+            32
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.001,
+          "batch_size": 16,
+          "epochs": 80
+        },
+        "val_rmse": 4453.571847839398,
+        "val_mae": 3581.0161991484038,
+        "val_smape": 8.13851059961202,
+        "train_time_sec": 12.164154000000053,
+        "best_epoch": 18,
+        "epochs_trained": 30
+      },
+      {
+        "trial": 4,
+        "params": {
+          "units": [
+            64,
+            32
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.001,
+          "batch_size": 32,
+          "epochs": 80
+        },
+        "val_rmse": 4406.106314887614,
+        "val_mae": 3461.059010477137,
+        "val_smape": 7.875890193450406,
+        "train_time_sec": 7.580153899999459,
+        "best_epoch": 11,
+        "epochs_trained": 23
+      },
+      {
+        "trial": 5,
+        "params": {
+          "units": [
+            64,
+            32
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.003,
+          "batch_size": 16,
+          "epochs": 80
+        },
+        "val_rmse": 4921.363973922281,
+        "val_mae": 3811.851328427452,
+        "val_smape": 8.710625259814051,
+        "train_time_sec": 9.406650100000661,
+        "best_epoch": 10,
+        "epochs_trained": 22
+      },
+      {
+        "trial": 6,
+        "params": {
+          "units": [
+            32,
+            32,
+            16
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.001,
+          "batch_size": 32,
+          "epochs": 80
+        },
+        "val_rmse": 6653.793593156415,
+        "val_mae": 5708.302691777914,
+        "val_smape": 13.325925468588839,
+        "train_time_sec": 10.78280259999974,
+        "best_epoch": 13,
+        "epochs_trained": 25
+      }
+    ]
+  },
+  "artifact_files": {
+    "bundle_dir": "models/stacked_lstm/scenario_2_weekly",
+    "model_file": "models/stacked_lstm/scenario_2_weekly/model.keras",
+    "preprocessor_file": "models/stacked_lstm/scenario_2_weekly/preprocessor.joblib",
+    "target_scaler_file": "models/stacked_lstm/scenario_2_weekly/target_scaler.joblib"
+  }
+}

@@ -1,0 +1,104 @@
+# ==============================================================================
+# Bike Sharing Forecasting — .gitignore
+# Tracked: src/, tests/, .agents/, docs/, configs/, reports/, day.csv, model bundles
+# Ignored: .venv/, caches, processed/optional data, stray binaries, IDE & secrets
+# ==============================================================================
+
+# --- Python Bytecode & Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Testing, Coverage & Linters ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.cache
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+
+# --- Datasets (track primary day.csv + Readme.txt for out-of-the-box inference/tests; ignore optional/processed) ---
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/day.csv
+!data/raw/Readme.txt
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+!data/raw/day.csv
+!reports/*.csv
+!reports/metrics/*.csv
+!models/*/*/actual_vs_predicted.csv
+*.parquet
+*.feather
+*.zip
+
+# --- Trained Model Artifacts (track verified scenario bundles for immediate inference; ignore stray binaries) ---
+*.keras
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.pb
+saved_model/
+!models/simple_lstm/scenario_*/
+!models/simple_lstm/scenario_*/*
+!models/stacked_lstm/scenario_*/
+!models/stacked_lstm/scenario_*/*
+!models/random_forest/scenario_*/
+!models/random_forest/scenario_*/*
+
+# --- Environment Variables & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Jupyter Notebooks Checkpoints ---
+.ipynb_checkpoints/
+
+# --- Logs & Temporary Files ---
+*.log
+logs/
+tmp/
+temp/
+
+# --- IDE & OS Artifacts ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

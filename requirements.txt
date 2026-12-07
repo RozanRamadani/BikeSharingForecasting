@@ -1,0 +1,21 @@
+# Bike Sharing Forecasting — Backend & ML Engineering Only (Python 3.11, CPU-Only, Windows x64)
+# Deliberately excludes GPU/CUDA and frontend/UI packages (target hardware: Intel Core i5-1235U, 24 GB RAM).
+
+# Deep Learning (CPU-only; bundles Keras 3 and requires numpy>=1.26.0,<2.1.0)
+tensorflow-cpu>=2.18.0,<2.19.0
+
+# Core Scientific Computing & Tabular ML
+numpy>=1.26.4,<2.1.0
+pandas>=2.2.3,<2.3.0
+scikit-learn>=1.5.2,<1.7.0
+joblib>=1.4.2,<2.0.0
+
+# Visualization
+matplotlib>=3.9.2,<3.11.0
+seaborn>=0.13.2,<0.14.0
+
+# Configuration Management
+PyYAML>=6.0.2,<7.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0

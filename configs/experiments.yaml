@@ -1,0 +1,48 @@
+# ==============================================================================
+# Bike Sharing Forecasting — Controlled Experiment & Hyperparameter Tuning Config
+# Target Hardware: CPU-only (Intel Core i5-1235U, 24 GB RAM, TensorFlow 2.18.1)
+# ==============================================================================
+
+random_seed: 42
+models_dir: "models"
+
+early_stopping:
+  monitor: "val_loss"
+  patience: 12
+  min_delta: 0.0001
+  restore_best_weights: true
+
+target_scaling:
+  lstm: "StandardScaler"
+  random_forest: null
+
+tuning_grids:
+  simple_lstm:
+    - {units: 32, dropout: 0.1, learning_rate: 0.001, batch_size: 16, epochs: 80}
+    - {units: 32, dropout: 0.2, learning_rate: 0.003, batch_size: 16, epochs: 80}
+    - {units: 32, dropout: 0.2, learning_rate: 0.001, batch_size: 32, epochs: 80}
+    - {units: 64, dropout: 0.1, learning_rate: 0.001, batch_size: 32, epochs: 80}
+    - {units: 64, dropout: 0.2, learning_rate: 0.001, batch_size: 16, epochs: 80}
+    - {units: 64, dropout: 0.2, learning_rate: 0.003, batch_size: 32, epochs: 80}
+
+  stacked_lstm:
+    - {units: [32, 16], dropout: 0.1, learning_rate: 0.001, batch_size: 16, epochs: 80}
+    - {units: [32, 16], dropout: 0.2, learning_rate: 0.003, batch_size: 32, epochs: 80}
+    - {units: [64, 32], dropout: 0.2, learning_rate: 0.001, batch_size: 16, epochs: 80}
+    - {units: [64, 32], dropout: 0.2, learning_rate: 0.001, batch_size: 32, epochs: 80}
+    - {units: [64, 32], dropout: 0.3, learning_rate: 0.003, batch_size: 16, epochs: 80}
+    - {units: [32, 32, 16], dropout: 0.2, learning_rate: 0.001, batch_size: 32, epochs: 80}
+
+  random_forest:
+    - {n_estimators: 100, max_depth: 6, min_samples_split: 2, min_samples_leaf: 1, max_features: 1.0}
+    - {n_estimators: 100, max_depth: 10, min_samples_split: 5, min_samples_leaf: 2, max_features: 0.7}
+    - {n_estimators: 100, max_depth: null, min_samples_split: 2, min_samples_leaf: 1, max_features: "sqrt"}
+    - {n_estimators: 200, max_depth: 6, min_samples_split: 5, min_samples_leaf: 2, max_features: 1.0}
+    - {n_estimators: 200, max_depth: 10, min_samples_split: 2, min_samples_leaf: 1, max_features: 1.0}
+    - {n_estimators: 200, max_depth: 10, min_samples_split: 5, min_samples_leaf: 2, max_features: 0.7}
+    - {n_estimators: 200, max_depth: 15, min_samples_split: 2, min_samples_leaf: 1, max_features: 0.7}
+    - {n_estimators: 200, max_depth: null, min_samples_split: 2, min_samples_leaf: 1, max_features: 1.0}
+    - {n_estimators: 200, max_depth: null, min_samples_split: 10, min_samples_leaf: 4, max_features: "sqrt"}
+    - {n_estimators: 300, max_depth: 10, min_samples_split: 2, min_samples_leaf: 1, max_features: 1.0}
+    - {n_estimators: 300, max_depth: 15, min_samples_split: 5, min_samples_leaf: 2, max_features: 0.7}
+    - {n_estimators: 300, max_depth: null, min_samples_split: 2, min_samples_leaf: 2, max_features: 1.0}

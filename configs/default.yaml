@@ -1,0 +1,135 @@
+# ==============================================================================
+# Bike Sharing Forecasting — Centralized Backend Configuration
+# ==============================================================================
+
+project:
+  name: "Bike Sharing Forecasting"
+  random_seed: 42
+  hardware: "cpu_only"
+
+dataset:
+  source_page: "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset"
+  official_urls:
+    - "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+    - "https://archive.ics.uci.edu/ml/machine-learning-databases/00275/Bike-Sharing-Dataset.zip"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  daily_file: "data/raw/day.csv"
+  hourly_file: "data/raw/hour.csv"
+  date_column: "dteday"
+  target_column: "cnt"
+  identifier_columns:
+    - "instant"
+  leakage_columns:
+    - "casual"
+    - "registered"
+  excluded_columns:
+    - "instant"
+    - "casual"
+    - "registered"
+  expected_daily_columns:
+    - "instant"
+    - "dteday"
+    - "season"
+    - "yr"
+    - "mnth"
+    - "holiday"
+    - "weekday"
+    - "workingday"
+    - "weathersit"
+    - "temp"
+    - "atemp"
+    - "hum"
+    - "windspeed"
+    - "casual"
+    - "registered"
+    - "cnt"
+
+split:
+  strategy: "chronological"
+  train_ratio: 0.8
+  test_ratio: 0.2
+  validation_ratio_of_train: 0.2
+
+horizons:
+  daily:
+    steps: 1
+    aggregation: "next_day"
+    description: "Predict bike rental count (cnt) for the next 1 day"
+  weekly:
+    steps: 7
+    aggregation: "sum_next_7_days"
+    description: "Predict total bike rental count (cnt) for the next 7 days"
+
+preprocessing:
+  window_size: 14
+  lag_features: [0, 1, 7, 14]
+  rolling_windows: [7, 14]
+  treat_zero_humidity_as_missing: true
+  imputation_strategy: "median"
+  categorical_columns:
+    - "season"
+    - "weathersit"
+  scaler: "StandardScaler"
+  pca:
+    enabled_scenarios: [3, 4, 6]
+    variance_threshold: 0.95
+    svd_solver: "full"
+  artifacts_dir: "data/processed/preprocessors"
+
+preprocessing_placeholder:
+  scaler: "StandardScaler"
+  window_size: 14
+  pca:
+    enabled_scenarios: [3, 4, 6]
+    variance_threshold: 0.95
+
+models_placeholder:
+  simple_lstm:
+    units: 64
+    dropout: 0.2
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 32
+  stacked_lstm:
+    units: [64, 32]
+    dropout: 0.2
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 32
+  random_forest:
+    n_estimators: 200
+    max_depth: null
+    min_samples_split: 2
+    n_jobs: -1
+
+scenarios:
+  1:
+    model: "Simple LSTM"
+    use_pca: false
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+  2:
+    model: "Stacked LSTM"
+    use_pca: false
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+  3:
+    model: "Simple LSTM"
+    use_pca: true
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+  4:
+    model: "Stacked LSTM"
+    use_pca: true
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+  5:
+    model: "Random Forest Regressor"
+    use_pca: false
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+  6:
+    model: "Random Forest Regressor"
+    use_pca: true
+    academic_status: "Initial group proposal — pending lecturer/coordinator confirmation"
+
+reports:
+  reports_dir: "reports"
+  metrics_dir: "reports/metrics"
+  figures_dir: "reports/figures"
