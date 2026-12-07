@@ -40,25 +40,27 @@ def test_api_exports_complete_contract() -> None:
 
 
 def test_load_best_model_defaults_to_validation_selection() -> None:
-    """Verify load_best_model uses unbiased validation selection by default (S4 daily, S2 weekly)."""
+    """Verify load_best_model uses unbiased validation selection by default (S1 daily, S3 weekly)."""
     daily_bundle = api.load_best_model(horizon="daily")
     weekly_bundle = api.load_best_model(horizon="weekly")
 
-    assert daily_bundle["metadata"]["scenario"]["scenario_id"] == 4
-    assert daily_bundle["model_family"] == "stacked_lstm"
+    assert daily_bundle["metadata"]["scenario"]["scenario_id"] == 1
+    assert daily_bundle["model_family"] == "simple_lstm"
     assert daily_bundle["preprocessor"].is_fitted
-    assert daily_bundle["preprocessor"].use_pca is True
+    assert daily_bundle["preprocessor"].use_pca is False
+    assert daily_bundle["metadata"]["preprocessing"]["scaler"] == "MinMaxScaler"
     assert daily_bundle["target_scaler"] is not None and daily_bundle["target_scaler"].is_fitted
 
-    assert weekly_bundle["metadata"]["scenario"]["scenario_id"] == 2
-    assert weekly_bundle["model_family"] == "stacked_lstm"
+    assert weekly_bundle["metadata"]["scenario"]["scenario_id"] == 3
+    assert weekly_bundle["model_family"] == "simple_lstm"
     assert weekly_bundle["preprocessor"].is_fitted
-    assert weekly_bundle["preprocessor"].use_pca is False
+    assert weekly_bundle["preprocessor"].use_pca is True
+    assert weekly_bundle["metadata"]["preprocessing"]["scaler"] == "MinMaxScaler"
     assert weekly_bundle["target_scaler"] is not None and weekly_bundle["target_scaler"].is_fitted
 
 
 def test_predict_daily_default_test_split_and_contract_schema() -> None:
-    """Verify predict_daily() default mode matches saved Scenario 4 test evaluation in cnt scale."""
+    """Verify predict_daily() default mode matches saved Scenario 1 test evaluation in cnt scale."""
     result = api.predict_daily()
 
     required_keys = {
@@ -72,29 +74,31 @@ def test_predict_daily_default_test_split_and_contract_schema() -> None:
         "inference_summary",
     }
     assert required_keys.issubset(result.keys())
-    assert result["scenario"]["scenario_id"] == 4
+    assert result["scenario"]["scenario_id"] == 1
     assert result["scenario"]["horizon"] == "daily"
+    assert result["preprocessing"]["scaler"] == "MinMaxScaler"
     assert len(result["predictions"]) == 147
     assert result["actual_vs_predicted"] is not None
     assert len(result["actual_vs_predicted"]) == 147
 
     preds = np.array([r["predicted_cnt"] for r in result["predictions"]], dtype=np.float64)
     assert np.isfinite(preds).all()
-    # Original cnt scale check (not normalized Z-scores)
+    # Original cnt scale check (not normalized [0, 1] values)
     assert float(np.mean(preds)) > 1000.0
 
-    with open("models/stacked_lstm/scenario_4_daily/actual_vs_predicted.json", "r", encoding="utf-8") as fh:
+    with open("models/simple_lstm/scenario_1_daily/actual_vs_predicted.json", "r", encoding="utf-8") as fh:
         saved_avp = json.load(fh)
     saved_preds = np.array([r["predicted_cnt"] for r in saved_avp], dtype=np.float64)
     assert np.allclose(preds, saved_preds, atol=1e-4)
 
 
 def test_predict_weekly_default_test_split_and_contract_schema() -> None:
-    """Verify predict_weekly() default mode matches saved Scenario 2 test evaluation in 7-day cnt scale."""
+    """Verify predict_weekly() default mode matches saved Scenario 3 test evaluation in 7-day cnt scale."""
     result = api.predict_weekly()
 
-    assert result["scenario"]["scenario_id"] == 2
+    assert result["scenario"]["scenario_id"] == 3
     assert result["scenario"]["horizon"] == "weekly"
+    assert result["preprocessing"]["scaler"] == "MinMaxScaler"
     assert len(result["predictions"]) == 141
     assert result["actual_vs_predicted"] is not None
     assert len(result["actual_vs_predicted"]) == 141
@@ -104,7 +108,7 @@ def test_predict_weekly_default_test_split_and_contract_schema() -> None:
     # Cumulative 7-day cnt scale check
     assert float(np.mean(preds)) > 15000.0
 
-    with open("models/stacked_lstm/scenario_2_weekly/actual_vs_predicted.json", "r", encoding="utf-8") as fh:
+    with open("models/simple_lstm/scenario_3_weekly/actual_vs_predicted.json", "r", encoding="utf-8") as fh:
         saved_avp = json.load(fh)
     saved_preds = np.array([r["predicted_cnt"] for r in saved_avp], dtype=np.float64)
     assert np.allclose(preds, saved_preds, atol=1e-3)
@@ -220,6 +224,17 @@ def test_invalid_inputs_raise_clear_errors(chronological_df: pd.DataFrame) -> No
     nan_df.iloc[-1, nan_df.columns.get_loc("cnt")] = np.nan
     with pytest.raises(ValueError, match="NaN"):
         api.predict_daily(input_data=nan_df)
+
+    bad_str_df = chronological_df.tail(28).copy()
+    bad_str_df["temp"] = bad_str_df["temp"].astype(object)
+    bad_str_df.iloc[0, bad_str_df.columns.get_loc("temp")] = "invalid_temp"
+    with pytest.raises(ValueError, match="numeric values"):
+        api.predict_daily(input_data=bad_str_df)
+
+    inf_df = chronological_df.tail(28).copy()
+    inf_df.iloc[0, inf_df.columns.get_loc("windspeed")] = np.inf
+    with pytest.raises(ValueError, match="infinite values"):
+        api.predict_daily(input_data=inf_df)
 
     with pytest.raises(ValueError, match="Invalid scenario_id"):
         api.predict_daily(scenario_id=99)

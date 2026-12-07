@@ -10,7 +10,7 @@ from typing import Any
 import joblib
 import keras
 import numpy as np
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
 
 from src.preprocessing.transformers import FeaturePreprocessor
 
@@ -18,14 +18,14 @@ logger = logging.getLogger(__name__)
 
 
 class TargetScaler:
-    """StandardScaler wrapper for 1D regression targets fitted on ``y_train`` only."""
+    """MinMaxScaler wrapper for 1D regression targets fitted on ``y_train`` only."""
 
-    def __init__(self) -> None:
-        self._scaler = StandardScaler()
+    def __init__(self, feature_range: tuple[float, float] = (0.0, 1.0)) -> None:
+        self._scaler = MinMaxScaler(feature_range=feature_range, clip=False)
         self.is_fitted: bool = False
 
     def fit(self, y_train: np.ndarray) -> TargetScaler:
-        """Fit ``StandardScaler`` strictly on 1D training targets."""
+        """Fit ``MinMaxScaler`` strictly on 1D training targets."""
         arr = np.asarray(y_train, dtype=np.float64).reshape(-1, 1)
         if arr.size == 0:
             raise ValueError("Cannot fit TargetScaler on empty array.")
@@ -34,14 +34,14 @@ class TargetScaler:
         return self
 
     def transform(self, y: np.ndarray) -> np.ndarray:
-        """Transform 1D targets into standardized space."""
+        """Transform 1D targets into min-max scaled space."""
         if not self.is_fitted:
             raise RuntimeError("TargetScaler must be fitted before transform().")
         arr = np.asarray(y, dtype=np.float64).reshape(-1, 1)
         return self._scaler.transform(arr).reshape(-1)
 
     def fit_transform(self, y_train: np.ndarray) -> np.ndarray:
-        """Fit on ``y_train`` and return standardized 1D targets."""
+        """Fit on ``y_train`` and return min-max scaled 1D targets."""
         return self.fit(y_train).transform(y_train)
 
     def inverse_transform(self, y_scaled: np.ndarray) -> np.ndarray:
@@ -51,13 +51,21 @@ class TargetScaler:
         arr = np.asarray(y_scaled, dtype=np.float64).reshape(-1, 1)
         return self._scaler.inverse_transform(arr).reshape(-1)
 
-    def get_metadata(self) -> dict[str, float]:
-        """Return fitted target mean and scale."""
+    def get_metadata(self) -> dict[str, Any]:
+        """Return fitted target MinMaxScaler statistics."""
         if not self.is_fitted:
             raise RuntimeError("TargetScaler is not fitted.")
         return {
-            "mean": float(self._scaler.mean_[0]),
+            "method": "MinMaxScaler",
+            "feature_range": [
+                float(self._scaler.feature_range[0]),
+                float(self._scaler.feature_range[1]),
+            ],
+            "data_min": float(self._scaler.data_min_[0]),
+            "data_max": float(self._scaler.data_max_[0]),
+            "data_range": float(self._scaler.data_range_[0]),
             "scale": float(self._scaler.scale_[0]),
+            "min": float(self._scaler.min_[0]),
         }
 
     def save(self, path: str | Path) -> Path:
@@ -95,7 +103,7 @@ def save_model_bundle(
         bundle_dir: Target directory for this scenario-horizon bundle.
         model_obj: Trained Keras ``Model`` or Scikit-learn estimator.
         model_family: One of ``"simple_lstm"``, ``"stacked_lstm"``, or ``"random_forest"``.
-        preprocessor: Fitted ``FeaturePreprocessor`` (includes ``StandardScaler`` & optional ``PCA``).
+        preprocessor: Fitted ``FeaturePreprocessor`` (includes ``MinMaxScaler`` & optional ``PCA``).
         target_scaler: Fitted ``TargetScaler`` for LSTM models, or ``None`` for Random Forest.
         metadata: JSON-serializable dictionary of hyperparameters, metrics, timings, and seed.
 

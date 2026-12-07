@@ -100,13 +100,19 @@ def test_predictions_are_finite() -> None:
 
 
 def test_target_scaler_fit_train_only_and_inverse_transform() -> None:
-    """Verify TargetScaler fits only on y_train and round-trips accurately back to cnt scale."""
+    """Verify MinMaxScaler TargetScaler fits only on y_train and round-trips out-of-range values."""
     y_train = np.array([1000.0, 2000.0, 3000.0, 4000.0])
     y_val = np.array([5000.0, 6000.0])
 
     ts = TargetScaler().fit(y_train)
     meta = ts.get_metadata()
-    assert meta["mean"] == pytest.approx(2500.0)
+    assert meta["method"] == "MinMaxScaler"
+    assert meta["data_min"] == pytest.approx(1000.0)
+    assert meta["data_max"] == pytest.approx(4000.0)
+
+    scaled_train = ts.transform(y_train)
+    assert float(scaled_train.min()) == pytest.approx(0.0)
+    assert float(scaled_train.max()) == pytest.approx(1.0)
 
     scaled_val = ts.transform(y_val)
     restored_val = ts.inverse_transform(scaled_val)
@@ -261,10 +267,12 @@ def test_all_12_persisted_model_artifacts_have_consistent_metadata() -> None:
             assert meta["scenario"]["use_pca"] is use_pca
             assert meta["model"]["family"] == family
             assert meta["model"]["random_seed"] == 42
+            assert meta["preprocessing"]["scaler"] == "MinMaxScaler"
             assert meta["preprocessing"]["pca_enabled"] is use_pca
 
             if family in ("simple_lstm", "stacked_lstm"):
                 assert (b_dir / "model.keras").is_file()
                 assert (b_dir / "target_scaler.joblib").is_file()
+                assert meta["model"]["target_scaling"]["method"] == "MinMaxScaler"
             else:
                 assert (b_dir / "model.joblib").is_file()

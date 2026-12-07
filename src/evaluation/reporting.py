@@ -40,6 +40,8 @@ def _flatten_result_row(res: dict[str, Any]) -> dict[str, Any]:
         "val_mse": m_val["mse"],
         "val_rmse": m_val["rmse"],
         "val_mae": m_val["mae"],
+        "val_mape": m_val["mape"],
+        "val_smape": m_val["smape"],
         "test_mse": m_test["mse"],
         "test_rmse": m_test["rmse"],
         "test_mae": m_test["mae"],
@@ -144,7 +146,7 @@ def _plot_actual_vs_predicted(
         return
     sns.set_theme(style="whitegrid", context="notebook")
 
-    sorted_all = sorted(horizon_results, key=lambda r: float(r["metrics"]["rmse"]))
+    sorted_all = sorted(horizon_results, key=lambda r: float(r["split_metrics"]["val"]["rmse"]))
     best_overall = sorted_all[0]
     lstm_cands = [r for r in sorted_all if r["model"]["family"] != "random_forest"]
     rf_cands = [r for r in sorted_all if r["model"]["family"] == "random_forest"]
@@ -217,6 +219,7 @@ def export_experiment_reports(
     df_all = pd.DataFrame(rows)
 
     best_by_horizon: dict[str, Any] = {}
+    retrospective_best_by_horizon: dict[str, Any] = {}
     pca_comparison: dict[str, list[dict[str, Any]]] = {}
     generated_files: list[str] = []
 
@@ -231,16 +234,38 @@ def export_experiment_reports(
 
         pca_comparison[horizon] = _compute_pca_comparison(df_h)
 
-        best_row = df_h.sort_values("test_rmse").iloc[0]
+        # Unbiased model selection strictly via Validation RMSE
+        best_val_row = df_h.sort_values("val_rmse").iloc[0]
         best_by_horizon[horizon] = {
-            "scenario_id": int(best_row["scenario_id"]),
-            "model_name": str(best_row["model_name"]),
-            "model_family": str(best_row["model_family"]),
-            "use_pca": bool(best_row["use_pca"]),
-            "test_rmse": float(best_row["test_rmse"]),
-            "test_mae": float(best_row["test_mae"]),
-            "test_mape": float(best_row["test_mape"]) if pd.notna(best_row["test_mape"]) else None,
-            "test_smape": float(best_row["test_smape"]),
+            "scenario_id": int(best_val_row["scenario_id"]),
+            "model_name": str(best_val_row["model_name"]),
+            "model_family": str(best_val_row["model_family"]),
+            "use_pca": bool(best_val_row["use_pca"]),
+            "selection_split": "val",
+            "selection_basis": "unbiased_validation_selection",
+            "val_rmse": float(best_val_row["val_rmse"]),
+            "val_mae": float(best_val_row["val_mae"]),
+            "test_mse": float(best_val_row["test_mse"]),
+            "test_rmse": float(best_val_row["test_rmse"]),
+            "test_mae": float(best_val_row["test_mae"]),
+            "test_mape": float(best_val_row["test_mape"]) if pd.notna(best_val_row["test_mape"]) else None,
+            "test_smape": float(best_val_row["test_smape"]),
+        }
+
+        # Retrospective test-set leader (for post-hoc comparison only, never used for selection)
+        best_test_row = df_h.sort_values("test_rmse").iloc[0]
+        retrospective_best_by_horizon[horizon] = {
+            "scenario_id": int(best_test_row["scenario_id"]),
+            "model_name": str(best_test_row["model_name"]),
+            "model_family": str(best_test_row["model_family"]),
+            "use_pca": bool(best_test_row["use_pca"]),
+            "selection_split": "test",
+            "selection_basis": "retrospective_test_evaluation",
+            "val_rmse": float(best_test_row["val_rmse"]),
+            "test_rmse": float(best_test_row["test_rmse"]),
+            "test_mae": float(best_test_row["test_mae"]),
+            "test_mape": float(best_test_row["test_mape"]) if pd.notna(best_test_row["test_mape"]) else None,
+            "test_smape": float(best_test_row["test_smape"]),
         }
 
         fig_comp = f_dir / (
@@ -279,6 +304,7 @@ def export_experiment_reports(
     # get_evaluation_results() works completely without retraining.
     all_payload = {
         "best_by_horizon": best_by_horizon,
+        "retrospective_best_by_horizon": retrospective_best_by_horizon,
         "pca_comparison": pca_comparison,
         "scenarios": [
             {k: v for k, v in r.items()} for r in results

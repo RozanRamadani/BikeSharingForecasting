@@ -1,4 +1,4 @@
-"""Train-only imputation, encoding, StandardScaler, and PCA transformers."""
+"""Train-only imputation, encoding, MinMaxScaler, and PCA transformers."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import MinMaxScaler, OneHotEncoder
 
 logger = logging.getLogger(__name__)
 
@@ -21,9 +21,9 @@ logger = logging.getLogger(__name__)
 class FeaturePreprocessor:
     """Leakage-free preprocessing transformer fitted strictly on training features.
 
-    Applies median imputation + ``StandardScaler`` to continuous/binary features,
-    most-frequent imputation + ``OneHotEncoder`` + ``StandardScaler`` to categorical
-    features, and optionally ``PCA`` on the standardized feature matrix.
+    Applies median imputation + ``MinMaxScaler`` to continuous/binary features,
+    most-frequent imputation + ``OneHotEncoder`` + ``MinMaxScaler`` to categorical
+    features, and optionally ``PCA`` on the min-max scaled feature matrix.
     Never touches target variable ``cnt`` or validation/testing records during fitting.
     """
 
@@ -31,13 +31,19 @@ class FeaturePreprocessor:
         self,
         categorical_columns: tuple[str, ...] = ("season", "weathersit"),
         imputation_strategy: str = "median",
+        scaler_type: str = "MinMaxScaler",
         use_pca: bool = False,
         pca_variance_threshold: float = 0.95,
         pca_svd_solver: str = "full",
         random_seed: int = 42,
     ) -> None:
+        if scaler_type != "MinMaxScaler":
+            raise ValueError(
+                f"Unsupported scaler_type={scaler_type!r}. UAS module mandates 'MinMaxScaler'."
+            )
         self.categorical_columns = tuple(categorical_columns)
         self.imputation_strategy = imputation_strategy
+        self.scaler_type = scaler_type
         self.use_pca = bool(use_pca)
         self.pca_variance_threshold = float(pca_variance_threshold)
         self.pca_svd_solver = pca_svd_solver
@@ -52,7 +58,7 @@ class FeaturePreprocessor:
         self.is_fitted: bool = False
 
     def fit(self, x_train_valid: pd.DataFrame) -> FeaturePreprocessor:
-        """Fit imputers, OneHotEncoder, StandardScaler, and optional PCA on train rows only.
+        """Fit imputers, OneHotEncoder, MinMaxScaler, and optional PCA on train rows only.
 
         Args:
             x_train_valid: Training feature DataFrame (valid non-NaN-lag rows inside
@@ -78,7 +84,7 @@ class FeaturePreprocessor:
         numeric_pipe = Pipeline(
             steps=[
                 ("imputer", SimpleImputer(strategy=self.imputation_strategy)),
-                ("scaler", StandardScaler()),
+                ("scaler", MinMaxScaler(feature_range=(0.0, 1.0))),
             ]
         )
 
@@ -94,7 +100,7 @@ class FeaturePreprocessor:
                         "encoder",
                         OneHotEncoder(handle_unknown="ignore", sparse_output=False),
                     ),
-                    ("scaler", StandardScaler()),
+                    ("scaler", MinMaxScaler(feature_range=(0.0, 1.0))),
                 ]
             )
             transformers.append(("cat", cat_pipe, self.active_categorical_columns))
@@ -174,11 +180,12 @@ class FeaturePreprocessor:
         if not self.is_fitted or self.column_transformer is None:
             raise RuntimeError("FeaturePreprocessor is not fitted yet.")
 
-        num_scaler: StandardScaler = self.column_transformer.named_transformers_["num"].named_steps["scaler"]
+        num_scaler: MinMaxScaler = self.column_transformer.named_transformers_["num"].named_steps["scaler"]
         num_imputer: SimpleImputer = self.column_transformer.named_transformers_["num"].named_steps["imputer"]
 
         meta: dict[str, Any] = {
-            "scaler": "StandardScaler",
+            "scaler": self.scaler_type,
+            "scaler_feature_range": [float(num_scaler.feature_range[0]), float(num_scaler.feature_range[1])],
             "imputation_strategy": self.imputation_strategy,
             "input_columns": self.input_columns,
             "numeric_columns": self.numeric_columns,
@@ -190,13 +197,21 @@ class FeaturePreprocessor:
                 col: float(val)
                 for col, val in zip(self.numeric_columns, num_imputer.statistics_)
             },
-            "numeric_scaler_mean": {
+            "numeric_scaler_data_min": {
                 col: float(val)
-                for col, val in zip(self.numeric_columns, num_scaler.mean_)
+                for col, val in zip(self.numeric_columns, num_scaler.data_min_)
+            },
+            "numeric_scaler_data_max": {
+                col: float(val)
+                for col, val in zip(self.numeric_columns, num_scaler.data_max_)
             },
             "numeric_scaler_scale": {
                 col: float(val)
                 for col, val in zip(self.numeric_columns, num_scaler.scale_)
+            },
+            "numeric_scaler_min": {
+                col: float(val)
+                for col, val in zip(self.numeric_columns, num_scaler.min_)
             },
             "pca_enabled": self.use_pca,
             "pca_variance_threshold": self.pca_variance_threshold if self.use_pca else None,

@@ -274,7 +274,7 @@ def run_single_scenario(
     )
 
     target_scaling_meta = (
-        {"method": "StandardScaler", "fit_on": "y_train_only", **forecaster.target_scaler.get_metadata()}
+        {"fit_on": "y_train_only", **forecaster.target_scaler.get_metadata()}
         if hasattr(forecaster, "target_scaler")
         else {"method": None, "fit_on": None}
     )
@@ -418,6 +418,7 @@ def get_evaluation_results(
 
     return {
         "best_by_horizon": payload.get("best_by_horizon", {}),
+        "retrospective_best_by_horizon": payload.get("retrospective_best_by_horizon", {}),
         "pca_comparison": payload.get("pca_comparison", {}),
         "scenarios": scenarios_list,
     }

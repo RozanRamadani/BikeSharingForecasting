@@ -186,7 +186,7 @@ def test_weekly_target_exactness(daily_df: pd.DataFrame) -> None:
 
 
 def test_scaler_fitted_only_on_training_data(daily_df: pd.DataFrame) -> None:
-    """Verify altering validation and test data does not change fitted StandardScaler statistics."""
+    """Verify altering validation and test data does not change fitted MinMaxScaler statistics."""
     corrupted_df = daily_df.copy()
     corrupted_df.loc[467:, ["temp", "atemp", "hum", "windspeed"]] = 50.0
     corrupted_df.loc[467:, "cnt"] = 500000
@@ -197,9 +197,16 @@ def test_scaler_fitted_only_on_training_data(daily_df: pd.DataFrame) -> None:
     meta_clean = b_clean["preprocessing"]
     meta_corrupt = b_corrupt["preprocessing"]
 
-    assert meta_clean["numeric_scaler_mean"] == meta_corrupt["numeric_scaler_mean"]
+    assert meta_clean["scaler"] == "MinMaxScaler"
+    assert meta_clean["numeric_scaler_data_min"] == meta_corrupt["numeric_scaler_data_min"]
+    assert meta_clean["numeric_scaler_data_max"] == meta_corrupt["numeric_scaler_data_max"]
     assert meta_clean["numeric_scaler_scale"] == meta_corrupt["numeric_scaler_scale"]
     assert meta_clean["numeric_imputer_statistics"] == meta_corrupt["numeric_imputer_statistics"]
+
+    # Inner-train scaled features without PCA must lie within [0, 1]
+    x_train_rf = b_clean["random_forest"]["X_train"]
+    assert float(np.min(x_train_rf)) >= -1e-9
+    assert float(np.max(x_train_rf)) <= 1.0 + 1e-9
 
 
 def test_pca_fitted_only_on_training_data_and_not_on_target(daily_df: pd.DataFrame) -> None:

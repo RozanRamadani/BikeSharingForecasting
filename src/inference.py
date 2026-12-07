@@ -111,16 +111,22 @@ def _validate_inference_dataframe(
     if not work_df[date_col].is_monotonic_increasing:
         raise ValueError("input_data must be sorted in ascending chronological order by dteday.")
 
+    required_numeric_cols = [c for c in _REQUIRED_INPUT_COLUMNS if c != date_col]
+    for col in required_numeric_cols:
+        try:
+            coerced = pd.to_numeric(work_df[col], errors="raise").to_numpy(dtype=np.float64)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"input_data column {col!r} must contain numeric values: {exc}"
+            ) from exc
+        if np.isinf(coerced).any():
+            raise ValueError(f"input_data numeric column {col!r} contains infinite values.")
+        work_df[col] = coerced
+
     if work_df[target_col].isna().any():
         raise ValueError(f"input_data target column {target_col!r} contains NaN values.")
     if (work_df[target_col].astype(float) < 0.0).any():
         raise ValueError(f"input_data target column {target_col!r} contains negative values.")
-
-    numeric_cols = work_df.select_dtypes(include=["number"]).columns
-    for col in numeric_cols:
-        vals = work_df[col].to_numpy(dtype=np.float64)
-        if np.isinf(vals).any():
-            raise ValueError(f"input_data numeric column {col!r} contains infinite values.")
 
     return work_df
 
@@ -366,12 +372,12 @@ def predict_daily(
 ) -> dict[str, Any]:
     """Predict next-1-day bike rental count (``cnt``) in original units.
 
-    Defaults to the validation-selected best Daily model (**Scenario 4: Stacked
-    LSTM + PCA** under ``selection_split="val"``). When ``input_data`` is
-    omitted, evaluates on the chronological test split so ``actual_vs_predicted``
-    is populated; when ``input_data`` (>= 28 chronological rows for LSTM, >= 15
-    for Random Forest) is supplied, forecasts ``t + 1`` for every valid origin
-    up to the final observation.
+    Defaults to the validation-selected best Daily model under
+    ``selection_split="val"``. When ``input_data`` is omitted, evaluates on the
+    chronological test split so ``actual_vs_predicted`` is populated; when
+    ``input_data`` (>= 28 chronological rows for LSTM, >= 15 for Random Forest)
+    is supplied, forecasts ``t + 1`` for every valid origin up to the final
+    observation.
 
     Args:
         input_data: Optional chronological DataFrame with historical feature/target rows.
@@ -407,8 +413,8 @@ def predict_weekly(
 ) -> dict[str, Any]:
     """Predict cumulative next-7-day bike rental count (``sum(cnt[t+1:t+8])``).
 
-    Defaults to the validation-selected best Weekly model (**Scenario 2: Stacked
-    LSTM, No PCA** under ``selection_split="val"``).
+    Defaults to the validation-selected best Weekly model under
+    ``selection_split="val"``.
 
     Args:
         input_data: Optional chronological DataFrame with historical feature/target rows.

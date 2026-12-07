@@ -38,14 +38,14 @@ def preprocess_data(
 ) -> dict[str, Any]:
     """Run leakage-free chronological splitting, feature engineering, scaling, PCA, and windowing.
 
-    Fits imputers, ``OneHotEncoder``, ``StandardScaler``, and optional ``PCA``
+    Fits imputers, ``OneHotEncoder``, ``MinMaxScaler``, and optional ``PCA``
     exclusively on valid Inner Train rows, then transforms validation and test
     slices identically without leaking future or target information.
 
     Args:
         df: Raw or loaded Bike Sharing DataFrame containing ``dteday`` and ``cnt``.
         horizon: Target forecasting horizon (``"daily"`` or ``"weekly"``).
-        use_pca: Whether to apply train-fitted PCA after standardization.
+        use_pca: Whether to apply train-fitted PCA after min-max scaling.
         config_path: Path to centralized YAML configuration.
         save_artifacts: Whether to persist the fitted ``FeaturePreprocessor`` via joblib.
         weather_forecast: Optional weather forecast DataFrame for operational inference.
@@ -106,11 +106,12 @@ def preprocess_data(
         window_size=window_size,
     )
 
-    # 4. Fit imputers, encoders, StandardScaler, and optional PCA ONLY on Inner Train
+    # 4. Fit imputers, encoders, MinMaxScaler, and optional PCA ONLY on Inner Train
     x_train_fit_slice = feature_df.iloc[first_valid_idx : boundaries.val_start_idx]
     preprocessor = FeaturePreprocessor(
         categorical_columns=cfg.preprocessing.categorical_columns,
         imputation_strategy=cfg.preprocessing.imputation_strategy,
+        scaler_type=cfg.preprocessing.scaler,
         use_pca=use_pca,
         pca_variance_threshold=cfg.preprocessing.pca.variance_threshold,
         pca_svd_solver=cfg.preprocessing.pca.svd_solver,

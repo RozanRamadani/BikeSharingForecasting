@@ -138,7 +138,7 @@ def test_all_12_bundles_reload_and_predict_consistently() -> None:
             raw_bundle = load_model_bundle(b_dir)
 
             assert prep.use_pca is use_pca
-            expected_dims = 13 if use_pca else 29
+            expected_dims = 11 if use_pca else 29
             assert prep.n_output_features == expected_dims
 
             trans_valid = prep.transform(feature_df.iloc[first_valid:])
@@ -165,14 +165,14 @@ def test_best_model_selection_val_vs_retrospective_test() -> None:
     """Verify unbiased validation selection vs explicit retrospective test ranking."""
     daily_val = get_best_model(horizon="daily", selection_metric="rmse", selection_split="val")
     weekly_val = get_best_model(horizon="weekly", selection_metric="rmse", selection_split="val")
-    assert daily_val["scenario_id"] == 4
+    assert daily_val["scenario_id"] == 1
     assert daily_val["selection_basis"] == "unbiased_validation_selection"
-    assert weekly_val["scenario_id"] == 2
+    assert weekly_val["scenario_id"] == 3
     assert weekly_val["selection_basis"] == "unbiased_validation_selection"
 
     daily_test = get_best_model(horizon="daily", selection_metric="rmse", selection_split="test")
     weekly_test = get_best_model(horizon="weekly", selection_metric="rmse", selection_split="test")
-    assert daily_test["scenario_id"] == 3
+    assert daily_test["scenario_id"] == 1
     assert daily_test["selection_basis"] == "retrospective_test_evaluation"
     assert weekly_test["scenario_id"] == 1
     assert weekly_test["selection_basis"] == "retrospective_test_evaluation"
