@@ -4,6 +4,19 @@ Seluruh perubahan kode, eksperimen ML, UI/UX Streamlit, pengujian, dan dokumenta
 
 ---
 
+## [Penyelarasan Format Laporan Praktikum & Finalisasi Dokumentasi] — 2026-12-07 (`feat/uas-finalization`)
+
+### Perbaikan Struktur Laporan Akhir Word (`docs/report/final/Laporan_UAS_Bike_Sharing_Forecasting.docx`)
+- Mengubah total struktur laporan dari format skripsi (`BAB I`–`BAB V` + `LAMPIRAN` terpisah) menjadi format laporan praktikum sesuai `contoh laporan.docx` menggunakan `Heading 1` dan `Heading 2` bernomor bertingkat: `1. Pendahuluan`, `2. Metode Machine Learning dan Deep Learning`, `3. Dataset yang Digunakan`, `4. Tahapan Implementasi`, `5. Hasil dan Pembahasan`, `6. Kesimpulan`, dan `7. Daftar Pustaka` (terpisah Referensi Ilmiah/Teknis dan Desain UI/UX).
+- Mengintegrasikan seluruh **20 screenshot** (`01_*.png` s.d. `20_*.png`) langsung ke subbagian praktikum yang relevan (`Gambar 3.1`, `Gambar 4.1`–`4.8`, `Gambar 5.1`–`5.11`) disertai penjelasan tujuan, proses, output, dan analisis tanpa duplikasi.
+- Memverifikasi seluruh angka tabel (`Tabel 3.1`–`5.7`) langsung dari artefak aktual `reports/metrics/*` dan `models/*/*/metadata.json` (`731` baris, split `467/117/147`, `29 -> 11` PCA `95,72%`, `96` tuning trials, Daily S1 Val RMSE `1.044,01`, Weekly S3 Val RMSE `3.253,41`).
+
+### Klarifikasi Artefak & Pembaruan Dokumentasi
+- Memperbarui `README.md` dan `HANDOVER.md` untuk mendokumentasikan secara transparan komposisi aktual `models/` (`12` bundle mandiri: `12 preprocessor.joblib`, `8 target_scaler.joblib`, `4 model.joblib`, `8 model.keras`) serta menegaskan bahwa `data/processed/preprocessors/` hanya cache opsional lokal yang tidak dipakai saat runtime.
+- Mempertahankan status akademik `"Initial group proposal — pending lecturer/coordinator confirmation"` pada `configs/default.yaml` dan metadata model karena belum ada bukti konfirmasi tertulis dari dosen/koordinator.
+
+---
+
 ## [Refactoring Struktur Kode Berbasis Materi Praktikum] — 2026-12-07 (`feat/uas-finalization`)
 
 ### Restrukturisasi Folder & Penamaan Modul

@@ -11,10 +11,10 @@ Dokumen ini merupakan panduan resmi serah terima proyek **Bike Sharing Forecasti
    - Ekstraksi fitur **PCA (`95%` variance)** mereduksi `29` fitur terkodekan menjadi **`11` komponen utama** (`95,72%` varians kumulatif).
    - Seluruh **96 tuning trials** dan **12 model bundles** (`models/`) telah dilatih dan dievaluasi secara reproduksibel (`random_seed=42`).
    - Bebas *data leakage*: kolom `casual`, `registered`, `instant` selalu dihapus dan pembagian data mempertahankan chronological split 80/20.
-2. **Refactoring Struktur Kode Berbasis Materi Praktikum (`python/` + `main.py`):**
-   - Seluruh kode di `src/` telah direstrukturisasi ke folder `python/` mengikuti alur materi praktikum: `preprocessing_data/`, `transformasi_data/`, `analisis_data/`, `ekstraksi_fitur/`, `persiapan_time_series/`, `pemodelan/`, `evaluasi/`, `prediksi/`, `aplikasi/`, dan `pendukung/`.
-   - File utama aplikasi Streamlit diganti dari `app.py` menjadi **`main.py`** (`streamlit run main.py`).
-   - Artefak `preprocessor.joblib` dan `target_scaler.joblib` telah dimigrasikan ke jalur kelas `python.transformasi_data.minmax_scaler` tanpa melatih ulang model, dengan paritas numerik identik (`max_abs_diff <= 1.5e-11`) terhadap hasil eksperimen tersimpan.
+2. **Struktur Kode Berbasis Materi Praktikum (`python/` + `main.py`):**
+   - Seluruh modul Python tersusun rapi di dalam folder `python/` mengikuti alur materi praktikum: `preprocessing_data/`, `transformasi_data/`, `analisis_data/`, `ekstraksi_fitur/`, `persiapan_time_series/`, `pemodelan/`, `evaluasi/`, `prediksi/`, `aplikasi/`, dan `pendukung/`.
+   - Titik masuk utama aplikasi Streamlit berada pada **`main.py`** (`streamlit run main.py`).
+   - Seluruh 12 model bundle mandiri di `models/` memuat total **`24` berkas `.joblib`** (`12 preprocessor.joblib`, `8 target_scaler.joblib`, `4 model.joblib`) serta `8 model.keras`, `12 metadata.json`, dan `12 actual_vs_predicted.json`. Seluruh artefak terverifikasi identik secara numerik (`max_abs_diff <= 1.5e-11`) tanpa melatih ulang model. Folder `data/processed/preprocessors/` hanya cache ekspor opsional lokal dan tidak dibutuhkan saat runtime maupun di dalam ZIP distribusi.
 3. **Aplikasi Streamlit UI/UX (`main.py` + `.streamlit/config.toml` + `python/aplikasi/ui_service.py`):**
    - Terintegrasi langsung dengan facade backend `python.aplikasi.api` tanpa duplikasi preprocessing dan tanpa retraining dari UI.
    - Terdiri dari 4 halaman utama: **Dashboard**, **Prediksi** (Daily & Weekly × 6 skenario, 3 mode input, konversi satuan nyata °C/%/km/jam, interpretasi otomatis), **Evaluasi Model** (tabel lengkap + grafik perbandingan + grafik Aktual vs Prediksi + PCA scree plot), dan **Rekomendasi Model Terbaik** (terpisah Daily & Weekly berdasarkan Validation RMSE).
@@ -23,8 +23,8 @@ Dokumen ini merupakan panduan resmi serah terima proyek **Bike Sharing Forecasti
    - `06`–`14`: Visualisasi aktual missing value, MinMaxScaler, PCA explained variance, perbandingan RMSE/MAE/MAPE/sMAPE, Aktual vs Prediksi Daily/Weekly, Training Time, dan Testing Time.
    - `15`–`20`: Tangkapan kode program representatif dari modul-modul utama proyek.
 5. **Laporan Akhir Microsoft Word (`docs/report/final/Laporan_UAS_Bike_Sharing_Forecasting.docx`):**
-   - Disusun mengikuti format `contoh laporan.docx` (`A4`, margin `T=2.5cm, B=2.5cm, L=3.0cm, R=2.5cm`, `Times New Roman`, tabel `9pt`, caption gambar `9pt italic`, daftar pustaka IEEE `10pt`).
-   - Memuat Cover, BAB I–V, Daftar Pustaka (terpisah Referensi Ilmiah vs Referensi Desain UI/UX), serta Lampiran kode & hasil testing dengan seluruh 20 gambar tertanam rapi.
+   - Disusun mengikuti format laporan praktikum pada `contoh laporan.docx` (`A4`, margin `T=2.5cm, B=2.5cm, L=3.0cm, R=2.5cm`, `Times New Roman`, `Heading 1` `1.`–`7.` & `Heading 2` bertingkat tanpa format `BAB I`–`BAB V`, tabel `9pt`, caption gambar `9pt italic`, daftar pustaka IEEE `10pt`).
+   - Memuat Halaman Sampul (dengan placeholder jelas), bagian `1. Pendahuluan` hingga `7. Daftar Pustaka` (terpisah Referensi Ilmiah/Teknis dan Referensi Desain UI/UX), serta seluruh 20 screenshot yang terintegrasi langsung pada subbagiannya masing-masing.
 6. **Pembersihan Repositori, Pengujian Otomatis, dan Paket Distribusi ZIP:**
    - Seluruh **78 unit & integration tests** (termasuk `Streamlit AppTest` pada `main.py`) lulus 100%.
    - Arsip siap distribusi tersedia pada **`Bike_Sharing_Forecasting_UAS_Final.zip`** (bebas cache, `.git`, dan file sementara).

@@ -36,6 +36,17 @@
   - **Daily Prediction:** **Skenario 1 — LSTM Sederhana (Tanpa PCA)** (`Val RMSE = 1.044,01`, `Test RMSE = 1.273,17`, `Test MAE = 951,62`)
   - **Weekly Prediction:** **Skenario 3 — LSTM Sederhana (Dengan PCA)** (`Val RMSE = 3.253,41`, `Test RMSE = 7.369,47`, `Test MAE = 5.782,44`)
 
+> **Catatan Status Akademik:** Pada `configs/default.yaml` dan `models/*/*/metadata.json`, kolom `academic_status` tetap mempertahankan `"Initial group proposal — pending lecturer/coordinator confirmation"` karena belum terdapat dokumen persetujuan administratif tertulis dari dosen/koordinator.
+
+### Struktur Artefak Model Bundles (`models/`)
+
+Seluruh 12 kombinasi (6 Skenario × 2 Horizon) disimpan sebagai **bundle mandiri** di `models/<family>/scenario_<id>_<horizon>/` dengan komposisi aktual:
+- **`24` berkas `.joblib`:** `12` `preprocessor.joblib` (`MinMaxScaler` + `PCA` opsional, 1 per bundle), `8` `target_scaler.joblib` (`MinMaxScaler` khusus 8 bundle LSTM), dan `4` `model.joblib` (khusus 4 bundle Random Forest Regression).
+- **`8` berkas `.keras`:** `model.keras` untuk 8 bundle LSTM Sederhana & LSTM Bertingkat.
+- **`12` `metadata.json`** dan **`12` `actual_vs_predicted.json`**.
+
+Seluruh pemuatan model (`python/pemodelan/manajemen_bundle.py`), inferensi (`python/aplikasi/inference.py`), dan aplikasi Streamlit (`main.py`) hanya membaca artefak mandiri di `models/`. Folder `data/processed/preprocessors/` bersifat opsional (hanya cache ekspor lokal jika `pipeline_preprocessing.py` dijalankan dengan `save_artifacts=True`), tidak dibutuhkan saat runtime, dan sengaja dikecualikan dari Git serta arsip distribusi ZIP.
+
 ---
 
 ## 3. Struktur Folder & Pemetaan Materi Praktikum
