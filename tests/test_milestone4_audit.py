@@ -9,17 +9,24 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.config import load_config
-from src.data.loader import load_dataset
-from src.evaluation.metrics import compute_regression_metrics
-from src.features.engineering import build_causal_features
-from src.models.base import load_model_bundle
-from src.models.random_forest import RandomForestForecaster
-from src.models.simple_lstm import SimpleLSTMForecaster
-from src.models.stacked_lstm import StackedLSTMForecaster
-from src.pipelines.experiment_runner import get_best_model, load_experiment_config
-from src.preprocessing.splitter import compute_chronological_split, compute_horizon_origin_indices
-from src.sequence_generator import build_lstm_sequences, build_rf_tabular_features, generate_horizon_targets
+from python.evaluasi.evaluasi_skenario import get_best_model, load_experiment_config
+from python.evaluasi.metrik_regresi import compute_regression_metrics
+from python.pemodelan.lstm_bertingkat import StackedLSTMForecaster
+from python.pemodelan.lstm_sederhana import SimpleLSTMForecaster
+from python.pemodelan.manajemen_bundle import load_model_bundle
+from python.pemodelan.random_forest_regression import RandomForestForecaster
+from python.pendukung.konfigurasi import load_config
+from python.persiapan_time_series.feature_engineering import build_causal_features
+from python.persiapan_time_series.sequence_generator import (
+    build_lstm_sequences,
+    build_rf_tabular_features,
+    generate_horizon_targets,
+)
+from python.preprocessing_data.muat_dataset import load_dataset
+from python.preprocessing_data.pembagian_data import (
+    compute_chronological_split,
+    compute_horizon_origin_indices,
+)
 
 
 def test_tuning_summary_uses_predefined_counts_and_min_val_rmse() -> None:
@@ -138,7 +145,7 @@ def test_all_12_bundles_reload_and_predict_consistently() -> None:
             raw_bundle = load_model_bundle(b_dir)
 
             assert prep.use_pca is use_pca
-            expected_dims = 13 if use_pca else 29
+            expected_dims = 11 if use_pca else 29
             assert prep.n_output_features == expected_dims
 
             trans_valid = prep.transform(feature_df.iloc[first_valid:])
@@ -165,14 +172,14 @@ def test_best_model_selection_val_vs_retrospective_test() -> None:
     """Verify unbiased validation selection vs explicit retrospective test ranking."""
     daily_val = get_best_model(horizon="daily", selection_metric="rmse", selection_split="val")
     weekly_val = get_best_model(horizon="weekly", selection_metric="rmse", selection_split="val")
-    assert daily_val["scenario_id"] == 4
+    assert daily_val["scenario_id"] == 1
     assert daily_val["selection_basis"] == "unbiased_validation_selection"
-    assert weekly_val["scenario_id"] == 2
+    assert weekly_val["scenario_id"] == 3
     assert weekly_val["selection_basis"] == "unbiased_validation_selection"
 
     daily_test = get_best_model(horizon="daily", selection_metric="rmse", selection_split="test")
     weekly_test = get_best_model(horizon="weekly", selection_metric="rmse", selection_split="test")
-    assert daily_test["scenario_id"] == 3
+    assert daily_test["scenario_id"] == 1
     assert daily_test["selection_basis"] == "retrospective_test_evaluation"
     assert weekly_test["scenario_id"] == 1
     assert weekly_test["selection_basis"] == "retrospective_test_evaluation"
