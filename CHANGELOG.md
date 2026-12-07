@@ -4,6 +4,30 @@ Seluruh perubahan kode, eksperimen ML, UI/UX Streamlit, pengujian, dan dokumenta
 
 ---
 
+## [Finalisasi Laporan Word, UI/UX & Pembersihan Repositori] — 2026-12-07 (`feat/uas-finalization`)
+
+### Penyempurnaan UI/UX Streamlit (Berbasis Riset Referensi Resmi)
+- Menambahkan `.streamlit/config.toml` dengan palet warna akademik konsisten (`#1E40AF`, `#F4F6FA`, `#0F172A`).
+- Memperbarui `app.py` dan `src/ui_service.py`:
+  - Kartu KPI berbingkai (`border=True`) dengan hierarki F-pattern, tooltip, dan micro-context.
+  - Grafik tren historis Dashboard dengan arsiran split kronologis 80/20 (Inner Train / Validation / Test) dan MA-14.
+  - Konversi satuan nyata (`°C`, `%`, `km/jam`) pada slider input Prediksi, dukungan URL query parameters (`st.query_params`), kartu interpretasi otomatis, dan grafik konteks historis vs titik/rentang prediksi.
+  - Penambahan grafik **Aktual vs. Prediksi** langsung di halaman Evaluasi Model, pelabelan nilai langsung pada grafik batang, serta scree plot + kurva kumulatif PCA.
+  - Kartu rekomendasi berdampingan dengan narasi alasan pemilihan berbasis Validation RMSE.
+
+### Otomatisasi Screenshot & Laporan Akhir Microsoft Word (`.docx`)
+- Membuat 20 gambar beresolusi tinggi di `docs/report/assets/screenshots/`:
+  - 5 tangkapan layar penuh live Chrome dari aplikasi Streamlit (`01_dashboard.png` s.d. `05_best_model.png`).
+  - 9 visualisasi aktual preprocessing, MinMaxScaler, PCA explained variance, perbandingan metrik, Aktual vs Prediksi, serta waktu komputasi (`06` s.d. `14`).
+  - 6 tangkapan potongan kode representatif (`15` s.d. `20`).
+- Menyusun dokumen laporan akhir **`docs/report/final/Laporan_UAS_Bike_Sharing_Forecasting.docx`** sesuai format `contoh laporan.docx` (A4, Times New Roman, Cover, BAB I–V, Daftar Pustaka terpisah Ilmiah & Desain UI/UX, Lampiran kode & hasil pytest) dan memverifikasi integritasnya secara programatis.
+
+### Pembersihan Dokumentasi Markdown Redundan
+- Menghapus 10 file Markdown laporan/milestone yang isinya telah digabung ke dokumen Word final (`docs/report/BAB_1..5.md`, `docs/report/README.md`, `docs/MILESTONE_4_AUDIT.md`, `docs/DATASET.md`, `docs/PREPROCESSING.md`, `docs/MODELING.md`).
+- Menyederhanakan dan menyinkronkan `README.md` dan `HANDOVER.md` agar tidak ada tautan rusak.
+
+---
+
 ## [Finalisasi UAS] — 2026-12-07 (`feat/uas-finalization`)
 
 ### Perbaikan Machine Learning & Preprocessing (Kepatuhan Modul UAS)

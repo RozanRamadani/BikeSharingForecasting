@@ -201,6 +201,50 @@ def parse_uploaded_csv(file_bytes: bytes) -> pd.DataFrame:
     return df
 
 
+def get_pca_variance_summary(
+    summary_path: str | Path = "reports/preprocessing_summary.json",
+) -> dict[str, Any]:
+    """Read persisted PCA explained variance metadata from preprocessing_summary.json."""
+    import json
+
+    path = Path(summary_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Preprocessing summary not found: {path}")
+    with path.open("r", encoding="utf-8") as fh:
+        payload = json.load(fh)
+    prep = payload["variants"]["daily_pca"]["preprocessing"]
+    return {
+        "scaler": prep.get("scaler", "MinMaxScaler"),
+        "n_features_before_pca": int(prep["n_features_before_pca"]),
+        "n_features_after_pca": int(prep["n_features_after_pca"]),
+        "pca_n_components": int(prep["pca_n_components"]),
+        "pca_variance_threshold": float(prep["pca_variance_threshold"]),
+        "pca_cumulative_explained_variance": float(prep["pca_cumulative_explained_variance"]),
+        "pca_explained_variance_ratio": [float(v) for v in prep["pca_explained_variance_ratio"]],
+        "split_boundaries": payload["split_boundaries"],
+    }
+
+
+def get_saved_actual_vs_predicted(
+    horizon: Literal["daily", "weekly"],
+    scenario_id: int,
+) -> pd.DataFrame:
+    """Load persisted test-set actual_vs_predicted.json for fast evaluation plotting."""
+    import json
+
+    if scenario_id not in SCENARIO_CATALOG:
+        raise ValueError(f"Invalid scenario_id={scenario_id}. Expected 1..6.")
+    family = SCENARIO_CATALOG[scenario_id]["model_family"]
+    avp_path = Path("models") / family / f"scenario_{scenario_id}_{horizon}" / "actual_vs_predicted.json"
+    if not avp_path.is_file():
+        raise FileNotFoundError(f"Actual vs predicted file not found: {avp_path}")
+    with avp_path.open("r", encoding="utf-8") as fh:
+        records = json.load(fh)
+    df = pd.DataFrame(records)
+    df["target_start_date"] = pd.to_datetime(df["target_start_date"])
+    return df
+
+
 def run_horizon_prediction(
     horizon: Literal["daily", "weekly"],
     scenario_id: int,
