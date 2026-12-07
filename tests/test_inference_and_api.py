@@ -1,4 +1,4 @@
-"""End-to-end backend tests for src.api, inference validation, and error handling."""
+"""End-to-end backend tests for python.aplikasi.api, inference validation, and error handling."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import src.api as api
-from src.models.base import load_model_bundle
+from python.aplikasi import api
+from python.pemodelan.manajemen_bundle import load_model_bundle
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +36,7 @@ def test_api_exports_complete_contract() -> None:
     assert set(api.__all__) == set(expected_funcs)
     for name in expected_funcs:
         fn = getattr(api, name, None)
-        assert callable(fn), f"src.api.{name} must be callable"
+        assert callable(fn), f"python.aplikasi.api.{name} must be callable"
 
 
 def test_load_best_model_defaults_to_validation_selection() -> None:

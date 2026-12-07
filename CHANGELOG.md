@@ -4,6 +4,29 @@ Seluruh perubahan kode, eksperimen ML, UI/UX Streamlit, pengujian, dan dokumenta
 
 ---
 
+## [Refactoring Struktur Kode Berbasis Materi Praktikum] — 2026-12-07 (`feat/uas-finalization`)
+
+### Restrukturisasi Folder & Penamaan Modul
+- Mengganti folder `src/` menjadi `python/` yang dikelompokkan mengikuti urutan materi praktikum Machine Learning:
+  - `python/preprocessing_data/` (Pertemuan 2: `muat_dataset.py`, `cek_missing_value.py`, `handling_missing_value.py`, `validasi_data.py`, `pembagian_data.py`, `pipeline_preprocessing.py`)
+  - `python/transformasi_data/` (Pertemuan 3: `minmax_scaler.py`)
+  - `python/analisis_data/` (EDA: `visualisasi_eda.py`, `analisis_deskriptif.py`)
+  - `python/ekstraksi_fitur/` (Pertemuan 5: `pca.py`)
+  - `python/persiapan_time_series/` (`feature_engineering.py`, `sequence_generator.py`)
+  - `python/pemodelan/` (Pertemuan 11: `manajemen_bundle.py`, `lstm_sederhana.py`, `lstm_bertingkat.py`, `random_forest_regression.py`)
+  - `python/evaluasi/` (Pertemuan 10: `metrik_regresi.py`, `visualisasi_hasil.py`, `evaluasi_skenario.py`)
+  - `python/prediksi/` (`prediksi_harian.py`, `prediksi_mingguan.py`)
+  - `python/aplikasi/` (`inference.py`, `api.py`, `ui_service.py`)
+  - `python/pendukung/` (`konfigurasi.py`, `reproducibility.py`)
+- Mengganti titik masuk utama Streamlit `app.py` menjadi **`main.py`** (`streamlit run main.py`) dan menyelaraskan label tampilan model (`LSTM Sederhana`, `LSTM Bertingkat`, `Random Forest Regression`).
+
+### Preservasi Hasil Eksperimen & Migrasi Artefak Tanpa Retraining
+- Memigrasikan seluruh 24 berkas `.joblib` (`models/*/*/preprocessor.joblib`, `models/*/*/target_scaler.joblib`, `data/processed/preprocessors/*.joblib`) ke jalur kelas `python.transformasi_data.minmax_scaler` tanpa melatih ulang model.
+- Memverifikasi paritas numerik identik (`max_abs_diff <= 1.5e-11`) terhadap seluruh 12 berkas `actual_vs_predicted.json` setelah `src/` dihapus.
+- Memperbarui seluruh 7 modul uji di `tests/`, dokumentasi (`README.md`, `HANDOVER.md`, `docs/BACKEND_CONTRACT.md`), referensi path pada laporan Word final, serta memaketkan distribusi bersih `Bike_Sharing_Forecasting_UAS_Final.zip`.
+
+---
+
 ## [Finalisasi Laporan Word, UI/UX & Pembersihan Repositori] — 2026-12-07 (`feat/uas-finalization`)
 
 ### Penyempurnaan UI/UX Streamlit (Berbasis Riset Referensi Resmi)

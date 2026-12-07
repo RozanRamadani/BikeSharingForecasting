@@ -7,11 +7,16 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.config import AppConfig, load_config
-from src.data.acquire import compute_sha256, verify_official_uci_url
-from src.data.feature_audit import build_feature_audit_table
-from src.data.loader import load_dataset
-from src.data.validator import validate_dataset
+from python.pendukung.konfigurasi import AppConfig, load_config
+from python.preprocessing_data.muat_dataset import (
+    compute_sha256,
+    load_dataset,
+    verify_official_uci_url,
+)
+from python.preprocessing_data.validasi_data import (
+    build_feature_audit_table,
+    validate_dataset,
+)
 
 
 @pytest.fixture(scope="module")

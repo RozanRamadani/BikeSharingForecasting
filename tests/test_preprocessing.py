@@ -8,13 +8,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.config import AppConfig, load_config
-from src.data.acquire import compute_sha256
-from src.data.loader import load_dataset
-from src.features.engineering import build_causal_features
-from src.preprocessing.pipeline import preprocess_data
-from src.preprocessing.splitter import compute_chronological_split
-from src.preprocessing.transformers import FeaturePreprocessor
+from python.pendukung.konfigurasi import AppConfig, load_config
+from python.persiapan_time_series.feature_engineering import build_causal_features
+from python.preprocessing_data.muat_dataset import compute_sha256, load_dataset
+from python.preprocessing_data.pembagian_data import compute_chronological_split
+from python.preprocessing_data.pipeline_preprocessing import preprocess_data
+from python.transformasi_data.minmax_scaler import FeaturePreprocessor
 
 
 @pytest.fixture(scope="module")
@@ -90,7 +89,10 @@ def test_no_future_leakage_in_features_and_sequences(
     # must leave sequences up to origin_t=120 completely unchanged.
     bundle_orig = preprocess_data(daily_df, horizon="daily", use_pca=True)
     preprocessor = bundle_orig["preprocessor"]
-    from src.sequence_generator import build_lstm_sequences, build_rf_tabular_features
+    from python.persiapan_time_series.sequence_generator import (
+        build_lstm_sequences,
+        build_rf_tabular_features,
+    )
 
     first_valid = int(bundle_orig["preprocessing"]["first_valid_feature_index"])
     window_size = int(bundle_orig["preprocessing"]["window_size"])

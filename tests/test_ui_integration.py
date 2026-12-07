@@ -1,11 +1,11 @@
-"""Integration tests verifying Streamlit UI service layer against src.api backend."""
+"""Integration tests verifying Streamlit UI service layer against python.aplikasi.api backend."""
 
 from __future__ import annotations
 
 import pandas as pd
 import pytest
 
-from src.ui_service import (
+from python.aplikasi.ui_service import (
     SCENARIO_CATALOG,
     build_evaluation_table,
     build_simulation_window,
@@ -139,11 +139,11 @@ def test_ui_prediction_works_for_all_6_scenarios_and_both_horizons(
 
 
 def test_streamlit_app_renders_all_pages_without_exception() -> None:
-    """Verify app.py boots, navigates all 4 pages, and executes prediction via Streamlit AppTest."""
+    """Verify main.py boots, navigates all 4 pages, and executes prediction via Streamlit AppTest."""
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
 
-    app_path = Path(__file__).resolve().parent.parent / "app.py"
+    app_path = Path(__file__).resolve().parent.parent / "main.py"
     at = AppTest.from_file(str(app_path), default_timeout=45)
     at.run()
     assert not at.exception

@@ -1,29 +1,27 @@
-# Backend Integration Contract (`src.api`)
+# Backend Integration Contract (`python.aplikasi.api`)
 
-> **Status:** **Implemented, Finalized & Integrated with Streamlit UI (`MinMaxScaler`)**
+> **Status:** **Implemented, Finalized & Integrated with Streamlit UI (`MinMaxScaler`, Refactored to `python/` + `main.py`)**
 >
-> All nine public backend integration functions are implemented in `src.api`, tested end-to-end against persisted `MinMaxScaler` model bundles (`models/`), integrated into `app.py` via `src/ui_service.py`, and verified to return predictions exclusively on the **original `cnt` scale** (never normalized `[0, 1]` values).
+> All nine public backend integration functions are implemented in `python.aplikasi.api`, tested end-to-end against persisted `MinMaxScaler` model bundles (`models/`), integrated into `main.py` via `python/aplikasi/ui_service.py`, and verified to return predictions exclusively on the **original `cnt` scale** (never normalized `[0, 1]` values).
 
 ---
 
 ## 1. Purpose & Scope Boundary
 
-This repository covers **Backend Development and Machine Learning Engineering Only**. Frontend interfaces (e.g., Streamlit, Flask, HTML/CSS/JS dashboards) and academic reports/slides are developed separately by other group members.
-
-The backend facade (`src.api`) allows frontend engineers to:
+The backend facade (`python.aplikasi.api`) decouples machine learning logic from presentation code (`main.py` / Streamlit or external consumers) so downstream interfaces can:
 - Retrieve precomputed experiment evaluation results and model comparisons across all 6 scenarios without triggering model retraining.
 - Select and load persisted models using **unbiased validation selection (`selection_split="val"`, default)** together with their exact paired preprocessing pipelines (`FeaturePreprocessor`, optional `PCA`, and `TargetScaler`).
 - Execute **Daily (next 1 day)** and **Weekly (next 7 days total)** bike rental (`cnt`) predictions with built-in input validation and clear exception handling.
 
 ---
 
-## 2. Public Interface Overview (`src.api`)
+## 2. Public Interface Overview (`python.aplikasi.api`)
 
 | Function | Purpose | Triggers Training? |
 |---|---|---|
 | `load_dataset()` | Load raw UCI Bike Sharing dataset chronologically | No |
 | `validate_dataset()` | Validate schema, types, chronological order, and leakage flags | No |
-| `preprocess_data()` | Chronological 80/20 split, causal features, train-only scaling/PCA, windowing | No |
+| `preprocess_data()` | Chronological 80/20 split, causal features, train-only `MinMaxScaler`/PCA, windowing | No |
 | `run_experiments()` | Controlled tuning, training, evaluation, and bundle persistence | Yes (explicit) |
 | `get_evaluation_results()` | Fetch saved metrics, PCA comparisons, and scenario metadata | No |
 | `get_best_model()` | Rank scenarios (defaults to unbiased `selection_split="val"`) | No |
@@ -89,7 +87,7 @@ def get_evaluation_results(
     config_path: str | Path = "configs/default.yaml",
 ) -> dict[str, Any]:
 ```
-- **Behavior:** Reads `reports/metrics/experiment_results_all.json` without retraining. Returns `best_by_horizon`, `pca_comparison`, and `scenarios` filtered by `horizon` and/or `scenario_id`.
+- **Behavior:** Reads `reports/metrics/experiment_results_all.json` without retraining. Returns `best_by_horizon`, `retrospective_best_by_horizon`, `pca_comparison`, and `scenarios` filtered by `horizon` and/or `scenario_id`.
 
 ### 3.6 `get_best_model`
 ```python
@@ -100,7 +98,7 @@ def get_best_model(
     config_path: str | Path = "configs/default.yaml",
 ) -> dict[str, Any]:
 ```
-- **Behavior:** Ranks evaluated scenarios for `horizon`. Defaults to **`selection_split="val"`** (`selection_basis="unbiased_validation_selection"`), selecting **Scenario 1 (Simple LSTM, No PCA)** for Daily (`Val RMSE = 1044.01`) and **Scenario 3 (Simple LSTM + PCA)** for Weekly (`Val RMSE = 3253.41`). Pass `selection_split="test"` only for explicit retrospective evaluation (`Scenario 1` Daily, `Scenario 1` Weekly).
+- **Behavior:** Ranks evaluated scenarios for `horizon`. Defaults to **`selection_split="val"`** (`selection_basis="unbiased_validation_selection"`), selecting **Scenario 1 (Simple LSTM / LSTM Sederhana, No PCA)** for Daily (`Val RMSE = 1044.01`) and **Scenario 3 (Simple LSTM / LSTM Sederhana + PCA)** for Weekly (`Val RMSE = 3253.41`). Pass `selection_split="test"` only for explicit retrospective evaluation (`Scenario 1` Daily, `Scenario 1` Weekly).
 
 ### 3.7 `load_best_model`
 ```python
@@ -146,7 +144,7 @@ def predict_weekly(
 
 ## 4. Verified Actual Response Payload Example (`predict_daily()`)
 
-Below is an excerpt of the **actual executed output** from `predict_daily()` (default `selection_split="val"`, loading **Scenario 4: Stacked LSTM + PCA**):
+Below is an excerpt of the **actual executed output** from `python.aplikasi.api.predict_daily()` (default `selection_split="val"`, loading **Scenario 1: Simple LSTM / LSTM Sederhana, No PCA, `MinMaxScaler`**):
 
 ```json
 {
@@ -156,7 +154,7 @@ Below is an excerpt of the **actual executed output** from `predict_daily()` (de
       "target_period": "2012-08-07",
       "target_start_date": "2012-08-07",
       "target_end_date": "2012-08-07",
-      "predicted_cnt": 6212.431618573171
+      "predicted_cnt": 6411.737208426
     }
   ],
   "actual_vs_predicted": [
@@ -166,58 +164,59 @@ Below is an excerpt of the **actual executed output** from `predict_daily()` (de
       "target_start_date": "2012-08-07",
       "target_end_date": "2012-08-07",
       "actual_cnt": 7273.0,
-      "predicted_cnt": 6212.431618573171,
-      "residual": 1060.5683814268286
+      "predicted_cnt": 6411.737208426,
+      "residual": 861.2627915740004
     }
   ],
   "model": {
-    "name": "Stacked LSTM",
-    "family": "stacked_lstm",
-    "artifact_path": "models/stacked_lstm/scenario_4_daily/model.keras",
+    "name": "Simple LSTM",
+    "family": "simple_lstm",
+    "artifact_path": "models/simple_lstm/scenario_1_daily/model.keras",
     "random_seed": 42,
     "hyperparameters": {
-      "units": [64, 32],
-      "num_layers": 2,
+      "units": 64,
       "dropout": 0.2,
       "learning_rate": 0.001,
       "batch_size": 16,
       "epochs": 80,
       "patience": 12,
-      "epochs_trained": 45,
-      "best_epoch": 33
+      "epochs_trained": 58,
+      "best_epoch": 46
     },
     "target_scaling": {
-      "method": "StandardScaler",
       "fit_on": "y_train_only",
-      "mean": 3735.4396355353074,
-      "scale": 1346.735634971436
+      "method": "MinMaxScaler",
+      "feature_range": [0.0, 1.0],
+      "data_min": 605.0,
+      "data_max": 8362.0,
+      "data_range": 7757.0
     }
   },
   "metrics": {
-    "mse": 2217353.5668328977,
-    "rmse": 1489.0780929262567,
-    "mae": 1199.1466519928508,
-    "mape": 207.46495279456826,
-    "smape": 24.696440476741266,
+    "mse": 1620964.4927695983,
+    "rmse": 1273.1710383014524,
+    "mae": 951.6151129279004,
+    "mape": 211.75332480678136,
+    "smape": 20.126938532241464,
     "n_samples": 147,
     "zero_actual_excluded_count": 0,
-    "train_time_sec": 14.623258999999962,
-    "inference_time_sec": 0.10056020000047283
+    "train_time_sec": 15.19638889998896,
+    "inference_time_sec": 0.09478240000316873
   },
   "scenario": {
-    "scenario_id": 4,
-    "model_type": "Stacked LSTM",
-    "use_pca": true,
+    "scenario_id": 1,
+    "model_type": "Simple LSTM",
+    "use_pca": false,
     "horizon": "daily",
     "split_strategy": "chronological_80_20",
-    "input_representation": "14-day sequence (14x13)",
-    "academic_status": "Initial group proposal — pending lecturer/coordinator confirmation"
+    "input_representation": "14-day sequence (14x29)"
   },
   "preprocessing": {
-    "scaler": "StandardScaler",
-    "pca_enabled": true,
-    "pca_n_components": 13,
-    "pca_cumulative_explained_variance": 0.9512620706974283,
+    "scaler": "MinMaxScaler",
+    "scaler_feature_range": [0.0, 1.0],
+    "pca_enabled": false,
+    "n_features_before_pca": 29,
+    "n_features_after_pca": 29,
     "window_size": 14,
     "dropped_columns": ["instant", "casual", "registered"]
   },
@@ -227,30 +226,29 @@ Below is an excerpt of the **actual executed output** from `predict_daily()` (de
     "target_unit": "cnt (next 1 day rental count)",
     "selection_split": "val",
     "n_predictions": 147,
-    "min_predicted_cnt": 4110.022703218056,
-    "max_predicted_cnt": 6826.816433712616,
-    "mean_predicted_cnt": 5675.620975935797
+    "min_predicted_cnt": 2574.2902452051644,
+    "max_predicted_cnt": 7196.797272145749,
+    "mean_predicted_cnt": 5799.0580228717145
   }
 }
 ```
 
-> **Note on `actual_vs_predicted`:** When predicting genuinely unseen future periods (e.g., passing the latest 28 chronological rows `df.tail(28)`), `actual_vs_predicted` is returned as `None` (in JSON: `null`) and `predictions[0]` contains `"forecast_origin": "2012-12-31"`, `"target_period": "2013-01-01"`, `"predicted_cnt": 4130.97562348316` (Daily) or `"target_period": "2013-01-01..2013-01-07"`, `"predicted_cnt": 28151.36941392797` (Weekly).
+> **Note on `actual_vs_predicted`:** When predicting genuinely unseen future periods (e.g., passing the latest 28 chronological rows `df.tail(28)`), `actual_vs_predicted` is returned as `None` (in JSON: `null`) and `predictions[0]` contains `"forecast_origin": "2012-12-31"`, `"target_period": "2013-01-01"`, `"predicted_cnt": 2936.80` (Daily, Scenario 1) or `"target_period": "2013-01-01..2013-01-07"`, `"predicted_cnt": 21863.77` (Weekly, Scenario 3).
 
 ---
 
-## 5. Frontend Integration Guide & Usage Examples
+## 5. UI & Consumer Integration Guide
 
-### Best Practices for Frontend Engineers
-1. **Cache loaded bundles in UI state** (e.g., `@st.cache_resource` in Streamlit or app startup singleton in Flask/FastAPI) using `load_best_model(horizon="daily")` and `load_best_model(horizon="weekly")`, then pass `model_bundle=...` into `predict_daily()` / `predict_weekly()`.
-2. **Never retrain from UI:** Use `get_evaluation_results()` and `get_best_model()` to display benchmark tables/charts without touching `run_experiments()`.
+### Best Practices
+1. **Cache loaded bundles in UI state** (e.g., `@st.cache_resource` in `main.py`) using `load_best_model(horizon="daily")` and `load_best_model(horizon="weekly")`, then pass `model_bundle=...` into `predict_daily()` / `predict_weekly()`.
+2. **Never retrain from UI:** Use `get_evaluation_results()` and `get_best_model()` to display benchmark tables/charts without calling `run_experiments()`.
 3. **Handle `actual_vs_predicted is None`:** Check `if result["actual_vs_predicted"] is not None:` before plotting Actual vs. Predicted overlays on custom unseen input windows.
-4. **Distinguish Daily vs. Weekly units:** `predict_daily()` returns 1-day rental counts (`~4k–7k`), whereas `predict_weekly()` returns **7-day cumulative totals** (`~28k–43k`), not daily averages.
-5. **Catch validation errors gracefully:** Wrap calls in `try ... except (ValueError, TypeError, FileNotFoundError) as exc:` to surface clear validation messages (e.g., missing columns, `< 28` historical rows, unsorted or duplicate dates).
-6. **Academic Notice:** Display or note that the 6-scenario setup remains an initial group design pending lecturer/coordinator confirmation.
+4. **Distinguish Daily vs. Weekly units:** `predict_daily()` returns 1-day rental counts, whereas `predict_weekly()` returns **7-day cumulative totals**, not daily averages.
+5. **Catch validation errors gracefully:** Wrap calls in `try ... except (ValueError, TypeError, FileNotFoundError) as exc:` to surface clear validation messages.
 
 ### Example A: Display Benchmark Comparison Without Retraining
 ```python
-from src.api import get_best_model, get_evaluation_results
+from python.aplikasi.api import get_best_model, get_evaluation_results
 
 daily_eval = get_evaluation_results(horizon="daily")
 for item in daily_eval["scenarios"]:
@@ -269,7 +267,7 @@ print("Validation-selected Daily Scenario:", best_daily["scenario_id"])
 
 ### Example B: Cached Inference (Test Backtest & Live 28-Day Window)
 ```python
-from src.api import load_best_model, load_dataset, predict_daily, predict_weekly
+from python.aplikasi.api import load_best_model, load_dataset, predict_daily, predict_weekly
 
 # 1. Load once and cache
 daily_bundle = load_best_model(horizon="daily")
