@@ -70,7 +70,7 @@ preprocessing:
   categorical_columns:
     - "season"
     - "weathersit"
-  scaler: "StandardScaler"
+  scaler: "MinMaxScaler"
   pca:
     enabled_scenarios: [3, 4, 6]
     variance_threshold: 0.95
@@ -78,7 +78,7 @@ preprocessing:
   artifacts_dir: "data/processed/preprocessors"
 
 preprocessing_placeholder:
-  scaler: "StandardScaler"
+  scaler: "MinMaxScaler"
   window_size: 14
   pca:
     enabled_scenarios: [3, 4, 6]

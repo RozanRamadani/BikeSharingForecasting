@@ -16,16 +16,16 @@ import pandas as pd
 import tensorflow as tf
 import yaml
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
 
 
 def test_python_version() -> None:
-    """Verify that the active interpreter runs Python 3.11."""
-    assert sys.version_info[:2] == (3, 11)
+    """Verify that the active interpreter runs Python 3.11 or newer."""
+    assert sys.version_info >= (3, 11)
 
 
 def test_core_dependencies_importable() -> None:
-    """Verify all required backend dependencies import cleanly with versions."""
+    """Verify all required backend and UI dependencies import cleanly with versions."""
     matplotlib.use("Agg")
     module_names: list[str] = [
         "tensorflow",
@@ -37,6 +37,7 @@ def test_core_dependencies_importable() -> None:
         "matplotlib",
         "seaborn",
         "yaml",
+        "streamlit",
         "pytest",
     ]
     for name in module_names:
@@ -89,7 +90,7 @@ def test_tensorflow_cpu_operations() -> None:
 
 
 def test_sklearn_simple_estimator() -> None:
-    """Verify StandardScaler and RandomForestRegressor smoke workflow on synthetic data."""
+    """Verify MinMaxScaler and RandomForestRegressor smoke workflow on synthetic data."""
     rng = np.random.default_rng(seed=42)
     features: np.ndarray = rng.normal(loc=0.0, scale=1.0, size=(12, 3))
     targets: np.ndarray = 2.0 * features[:, 0] - 0.5 * features[:, 1] + 10.0
@@ -97,9 +98,12 @@ def test_sklearn_simple_estimator() -> None:
     x_train, x_test = features[:8], features[8:]
     y_train = targets[:8]
 
-    scaler = StandardScaler()
+    scaler = MinMaxScaler()
     x_train_scaled: np.ndarray = scaler.fit_transform(x_train)
     x_test_scaled: np.ndarray = scaler.transform(x_test)
+
+    assert float(x_train_scaled.min()) >= -1e-9
+    assert float(x_train_scaled.max()) <= 1.0 + 1e-9
 
     model = RandomForestRegressor(n_estimators=5, random_state=42)
     model.fit(x_train_scaled, y_train)

@@ -13,7 +13,7 @@ early_stopping:
   restore_best_weights: true
 
 target_scaling:
-  lstm: "StandardScaler"
+  lstm: "MinMaxScaler"
   random_forest: null
 
 tuning_grids:
