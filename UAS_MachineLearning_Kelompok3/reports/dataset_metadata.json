@@ -1,0 +1,68 @@
+{
+  "source_page": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+  "downloaded_url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+  "downloaded_at_utc": "2026-12-06T14:34:14.266775+00:00",
+  "raw_directory": "data/raw",
+  "immutability_note": "Raw files extracted verbatim; never edited in-place.",
+  "files": {
+    "day.csv": {
+      "filename": "day.csv",
+      "path": "data/raw/day.csv",
+      "size_bytes": 57569,
+      "sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+      "rows": 731,
+      "columns": 16,
+      "column_names": [
+        "instant",
+        "dteday",
+        "season",
+        "yr",
+        "mnth",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weathersit",
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed",
+        "casual",
+        "registered",
+        "cnt"
+      ]
+    },
+    "hour.csv": {
+      "filename": "hour.csv",
+      "path": "data/raw/hour.csv",
+      "size_bytes": 1156736,
+      "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+      "rows": 17379,
+      "columns": 17,
+      "column_names": [
+        "instant",
+        "dteday",
+        "season",
+        "yr",
+        "mnth",
+        "hr",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weathersit",
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed",
+        "casual",
+        "registered",
+        "cnt"
+      ]
+    },
+    "Readme.txt": {
+      "filename": "Readme.txt",
+      "path": "data/raw/Readme.txt",
+      "size_bytes": 5607,
+      "sha256": "b92c8628622948bf0828c43a1b315d1517c3d7fd63654730d0dea379b8e88175"
+    }
+  }
+}

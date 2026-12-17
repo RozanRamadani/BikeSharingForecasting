@@ -1,0 +1,1325 @@
+[
+  {
+    "forecast_origin": "2012-08-06",
+    "target_start_date": "2012-08-07",
+    "target_end_date": "2012-08-07",
+    "target_period": "2012-08-07",
+    "actual_cnt": 7273.0,
+    "predicted_cnt": 6411.737208426,
+    "residual": 861.2627915740004
+  },
+  {
+    "forecast_origin": "2012-08-07",
+    "target_start_date": "2012-08-08",
+    "target_end_date": "2012-08-08",
+    "target_period": "2012-08-08",
+    "actual_cnt": 7534.0,
+    "predicted_cnt": 6673.072661995889,
+    "residual": 860.9273380041113
+  },
+  {
+    "forecast_origin": "2012-08-08",
+    "target_start_date": "2012-08-09",
+    "target_end_date": "2012-08-09",
+    "target_period": "2012-08-09",
+    "actual_cnt": 7286.0,
+    "predicted_cnt": 6969.7753635048875,
+    "residual": 316.22463649511246
+  },
+  {
+    "forecast_origin": "2012-08-09",
+    "target_start_date": "2012-08-10",
+    "target_end_date": "2012-08-10",
+    "target_period": "2012-08-10",
+    "actual_cnt": 5786.0,
+    "predicted_cnt": 7196.797272145749,
+    "residual": -1410.797272145749
+  },
+  {
+    "forecast_origin": "2012-08-10",
+    "target_start_date": "2012-08-11",
+    "target_end_date": "2012-08-11",
+    "target_period": "2012-08-11",
+    "actual_cnt": 6299.0,
+    "predicted_cnt": 6595.476381838323,
+    "residual": -296.4763818383226
+  },
+  {
+    "forecast_origin": "2012-08-11",
+    "target_start_date": "2012-08-12",
+    "target_end_date": "2012-08-12",
+    "target_period": "2012-08-12",
+    "actual_cnt": 6544.0,
+    "predicted_cnt": 6358.990564942361,
+    "residual": 185.00943505763917
+  },
+  {
+    "forecast_origin": "2012-08-12",
+    "target_start_date": "2012-08-13",
+    "target_end_date": "2012-08-13",
+    "target_period": "2012-08-13",
+    "actual_cnt": 6883.0,
+    "predicted_cnt": 6663.308686494828,
+    "residual": 219.69131350517182
+  },
+  {
+    "forecast_origin": "2012-08-13",
+    "target_start_date": "2012-08-14",
+    "target_end_date": "2012-08-14",
+    "target_period": "2012-08-14",
+    "actual_cnt": 6784.0,
+    "predicted_cnt": 6765.829042196275,
+    "residual": 18.170957803725287
+  },
+  {
+    "forecast_origin": "2012-08-14",
+    "target_start_date": "2012-08-15",
+    "target_end_date": "2012-08-15",
+    "target_period": "2012-08-15",
+    "actual_cnt": 7347.0,
+    "predicted_cnt": 6812.661725521089,
+    "residual": 534.3382744789114
+  },
+  {
+    "forecast_origin": "2012-08-15",
+    "target_start_date": "2012-08-16",
+    "target_end_date": "2012-08-16",
+    "target_period": "2012-08-16",
+    "actual_cnt": 7605.0,
+    "predicted_cnt": 6952.222123146058,
+    "residual": 652.777876853942
+  },
+  {
+    "forecast_origin": "2012-08-16",
+    "target_start_date": "2012-08-17",
+    "target_end_date": "2012-08-17",
+    "target_period": "2012-08-17",
+    "actual_cnt": 7148.0,
+    "predicted_cnt": 7006.607346475125,
+    "residual": 141.39265352487473
+  },
+  {
+    "forecast_origin": "2012-08-17",
+    "target_start_date": "2012-08-18",
+    "target_end_date": "2012-08-18",
+    "target_period": "2012-08-18",
+    "actual_cnt": 7865.0,
+    "predicted_cnt": 6696.071498692037,
+    "residual": 1168.9285013079634
+  },
+  {
+    "forecast_origin": "2012-08-18",
+    "target_start_date": "2012-08-19",
+    "target_end_date": "2012-08-19",
+    "target_period": "2012-08-19",
+    "actual_cnt": 4549.0,
+    "predicted_cnt": 6461.431858241559,
+    "residual": -1912.431858241559
+  },
+  {
+    "forecast_origin": "2012-08-19",
+    "target_start_date": "2012-08-20",
+    "target_end_date": "2012-08-20",
+    "target_period": "2012-08-20",
+    "actual_cnt": 6530.0,
+    "predicted_cnt": 6310.703780710698,
+    "residual": 219.29621928930192
+  },
+  {
+    "forecast_origin": "2012-08-20",
+    "target_start_date": "2012-08-21",
+    "target_end_date": "2012-08-21",
+    "target_period": "2012-08-21",
+    "actual_cnt": 7006.0,
+    "predicted_cnt": 6386.009100615979,
+    "residual": 619.9908993840208
+  },
+  {
+    "forecast_origin": "2012-08-21",
+    "target_start_date": "2012-08-22",
+    "target_end_date": "2012-08-22",
+    "target_period": "2012-08-22",
+    "actual_cnt": 7375.0,
+    "predicted_cnt": 6824.356950461865,
+    "residual": 550.6430495381346
+  },
+  {
+    "forecast_origin": "2012-08-22",
+    "target_start_date": "2012-08-23",
+    "target_end_date": "2012-08-23",
+    "target_period": "2012-08-23",
+    "actual_cnt": 7765.0,
+    "predicted_cnt": 6997.048655807973,
+    "residual": 767.9513441920271
+  },
+  {
+    "forecast_origin": "2012-08-23",
+    "target_start_date": "2012-08-24",
+    "target_end_date": "2012-08-24",
+    "target_period": "2012-08-24",
+    "actual_cnt": 7582.0,
+    "predicted_cnt": 7073.352658689023,
+    "residual": 508.647341310977
+  },
+  {
+    "forecast_origin": "2012-08-24",
+    "target_start_date": "2012-08-25",
+    "target_end_date": "2012-08-25",
+    "target_period": "2012-08-25",
+    "actual_cnt": 6053.0,
+    "predicted_cnt": 6672.711564123631,
+    "residual": -619.7115641236314
+  },
+  {
+    "forecast_origin": "2012-08-25",
+    "target_start_date": "2012-08-26",
+    "target_end_date": "2012-08-26",
+    "target_period": "2012-08-26",
+    "actual_cnt": 5255.0,
+    "predicted_cnt": 6396.293685853482,
+    "residual": -1141.2936858534822
+  },
+  {
+    "forecast_origin": "2012-08-26",
+    "target_start_date": "2012-08-27",
+    "target_end_date": "2012-08-27",
+    "target_period": "2012-08-27",
+    "actual_cnt": 6917.0,
+    "predicted_cnt": 6359.404833436013,
+    "residual": 557.5951665639868
+  },
+  {
+    "forecast_origin": "2012-08-27",
+    "target_start_date": "2012-08-28",
+    "target_end_date": "2012-08-28",
+    "target_period": "2012-08-28",
+    "actual_cnt": 7040.0,
+    "predicted_cnt": 6720.3635373711595,
+    "residual": 319.6364626288405
+  },
+  {
+    "forecast_origin": "2012-08-28",
+    "target_start_date": "2012-08-29",
+    "target_end_date": "2012-08-29",
+    "target_period": "2012-08-29",
+    "actual_cnt": 7697.0,
+    "predicted_cnt": 6809.145529210568,
+    "residual": 887.8544707894316
+  },
+  {
+    "forecast_origin": "2012-08-29",
+    "target_start_date": "2012-08-30",
+    "target_end_date": "2012-08-30",
+    "target_period": "2012-08-30",
+    "actual_cnt": 7713.0,
+    "predicted_cnt": 7042.956632673741,
+    "residual": 670.0433673262587
+  },
+  {
+    "forecast_origin": "2012-08-30",
+    "target_start_date": "2012-08-31",
+    "target_end_date": "2012-08-31",
+    "target_period": "2012-08-31",
+    "actual_cnt": 7350.0,
+    "predicted_cnt": 7131.31279718876,
+    "residual": 218.68720281124024
+  },
+  {
+    "forecast_origin": "2012-08-31",
+    "target_start_date": "2012-09-01",
+    "target_end_date": "2012-09-01",
+    "target_period": "2012-09-01",
+    "actual_cnt": 6140.0,
+    "predicted_cnt": 6685.057320058347,
+    "residual": -545.0573200583467
+  },
+  {
+    "forecast_origin": "2012-09-01",
+    "target_start_date": "2012-09-02",
+    "target_end_date": "2012-09-02",
+    "target_period": "2012-09-02",
+    "actual_cnt": 5810.0,
+    "predicted_cnt": 6142.894063115121,
+    "residual": -332.89406311512084
+  },
+  {
+    "forecast_origin": "2012-09-02",
+    "target_start_date": "2012-09-03",
+    "target_end_date": "2012-09-03",
+    "target_period": "2012-09-03",
+    "actual_cnt": 6034.0,
+    "predicted_cnt": 6170.364317893983,
+    "residual": -136.36431789398284
+  },
+  {
+    "forecast_origin": "2012-09-03",
+    "target_start_date": "2012-09-04",
+    "target_end_date": "2012-09-04",
+    "target_period": "2012-09-04",
+    "actual_cnt": 6864.0,
+    "predicted_cnt": 5900.189595282079,
+    "residual": 963.8104047179213
+  },
+  {
+    "forecast_origin": "2012-09-04",
+    "target_start_date": "2012-09-05",
+    "target_end_date": "2012-09-05",
+    "target_period": "2012-09-05",
+    "actual_cnt": 7112.0,
+    "predicted_cnt": 6307.400266885758,
+    "residual": 804.5997331142416
+  },
+  {
+    "forecast_origin": "2012-09-05",
+    "target_start_date": "2012-09-06",
+    "target_end_date": "2012-09-06",
+    "target_period": "2012-09-06",
+    "actual_cnt": 6203.0,
+    "predicted_cnt": 6565.471044301988,
+    "residual": -362.4710443019876
+  },
+  {
+    "forecast_origin": "2012-09-06",
+    "target_start_date": "2012-09-07",
+    "target_end_date": "2012-09-07",
+    "target_period": "2012-09-07",
+    "actual_cnt": 7504.0,
+    "predicted_cnt": 6467.317614853383,
+    "residual": 1036.682385146617
+  },
+  {
+    "forecast_origin": "2012-09-07",
+    "target_start_date": "2012-09-08",
+    "target_end_date": "2012-09-08",
+    "target_period": "2012-09-08",
+    "actual_cnt": 5976.0,
+    "predicted_cnt": 6429.479551255704,
+    "residual": -453.4795512557039
+  },
+  {
+    "forecast_origin": "2012-09-08",
+    "target_start_date": "2012-09-09",
+    "target_end_date": "2012-09-09",
+    "target_period": "2012-09-09",
+    "actual_cnt": 8227.0,
+    "predicted_cnt": 5932.311585903169,
+    "residual": 2294.6884140968314
+  },
+  {
+    "forecast_origin": "2012-09-09",
+    "target_start_date": "2012-09-10",
+    "target_end_date": "2012-09-10",
+    "target_period": "2012-09-10",
+    "actual_cnt": 7525.0,
+    "predicted_cnt": 6365.751093864442,
+    "residual": 1159.2489061355582
+  },
+  {
+    "forecast_origin": "2012-09-10",
+    "target_start_date": "2012-09-11",
+    "target_end_date": "2012-09-11",
+    "target_period": "2012-09-11",
+    "actual_cnt": 7767.0,
+    "predicted_cnt": 6545.268519937993,
+    "residual": 1221.731480062007
+  },
+  {
+    "forecast_origin": "2012-09-11",
+    "target_start_date": "2012-09-12",
+    "target_end_date": "2012-09-12",
+    "target_period": "2012-09-12",
+    "actual_cnt": 7870.0,
+    "predicted_cnt": 6737.803501188756,
+    "residual": 1132.196498811244
+  },
+  {
+    "forecast_origin": "2012-09-12",
+    "target_start_date": "2012-09-13",
+    "target_end_date": "2012-09-13",
+    "target_period": "2012-09-13",
+    "actual_cnt": 7804.0,
+    "predicted_cnt": 6863.554332554341,
+    "residual": 940.4456674456587
+  },
+  {
+    "forecast_origin": "2012-09-13",
+    "target_start_date": "2012-09-14",
+    "target_end_date": "2012-09-14",
+    "target_period": "2012-09-14",
+    "actual_cnt": 8009.0,
+    "predicted_cnt": 6874.043277919293,
+    "residual": 1134.9567220807066
+  },
+  {
+    "forecast_origin": "2012-09-14",
+    "target_start_date": "2012-09-15",
+    "target_end_date": "2012-09-15",
+    "target_period": "2012-09-15",
+    "actual_cnt": 8714.0,
+    "predicted_cnt": 6629.953137457372,
+    "residual": 2084.0468625426283
+  },
+  {
+    "forecast_origin": "2012-09-15",
+    "target_start_date": "2012-09-16",
+    "target_end_date": "2012-09-16",
+    "target_period": "2012-09-16",
+    "actual_cnt": 7333.0,
+    "predicted_cnt": 6366.704003870488,
+    "residual": 966.2959961295119
+  },
+  {
+    "forecast_origin": "2012-09-16",
+    "target_start_date": "2012-09-17",
+    "target_end_date": "2012-09-17",
+    "target_period": "2012-09-17",
+    "actual_cnt": 6869.0,
+    "predicted_cnt": 6629.8486456274995,
+    "residual": 239.15135437250046
+  },
+  {
+    "forecast_origin": "2012-09-17",
+    "target_start_date": "2012-09-18",
+    "target_end_date": "2012-09-18",
+    "target_period": "2012-09-18",
+    "actual_cnt": 4073.0,
+    "predicted_cnt": 6432.19587647915,
+    "residual": -2359.19587647915
+  },
+  {
+    "forecast_origin": "2012-09-18",
+    "target_start_date": "2012-09-19",
+    "target_end_date": "2012-09-19",
+    "target_period": "2012-09-19",
+    "actual_cnt": 7591.0,
+    "predicted_cnt": 6262.568185985089,
+    "residual": 1328.4318140149107
+  },
+  {
+    "forecast_origin": "2012-09-19",
+    "target_start_date": "2012-09-20",
+    "target_end_date": "2012-09-20",
+    "target_period": "2012-09-20",
+    "actual_cnt": 7720.0,
+    "predicted_cnt": 6696.003070414067,
+    "residual": 1023.9969295859328
+  },
+  {
+    "forecast_origin": "2012-09-20",
+    "target_start_date": "2012-09-21",
+    "target_end_date": "2012-09-21",
+    "target_period": "2012-09-21",
+    "actual_cnt": 8167.0,
+    "predicted_cnt": 6865.288157165051,
+    "residual": 1301.7118428349486
+  },
+  {
+    "forecast_origin": "2012-09-21",
+    "target_start_date": "2012-09-22",
+    "target_end_date": "2012-09-22",
+    "target_period": "2012-09-22",
+    "actual_cnt": 8395.0,
+    "predicted_cnt": 6665.979701101781,
+    "residual": 1729.0202988982192
+  },
+  {
+    "forecast_origin": "2012-09-22",
+    "target_start_date": "2012-09-23",
+    "target_end_date": "2012-09-23",
+    "target_period": "2012-09-23",
+    "actual_cnt": 7907.0,
+    "predicted_cnt": 6464.9864298701295,
+    "residual": 1442.0135701298705
+  },
+  {
+    "forecast_origin": "2012-09-23",
+    "target_start_date": "2012-09-24",
+    "target_end_date": "2012-09-24",
+    "target_period": "2012-09-24",
+    "actual_cnt": 7436.0,
+    "predicted_cnt": 7016.016234695912,
+    "residual": 419.9837653040877
+  },
+  {
+    "forecast_origin": "2012-09-24",
+    "target_start_date": "2012-09-25",
+    "target_end_date": "2012-09-25",
+    "target_period": "2012-09-25",
+    "actual_cnt": 7538.0,
+    "predicted_cnt": 7075.588598906995,
+    "residual": 462.4114010930052
+  },
+  {
+    "forecast_origin": "2012-09-25",
+    "target_start_date": "2012-09-26",
+    "target_end_date": "2012-09-26",
+    "target_period": "2012-09-26",
+    "actual_cnt": 7733.0,
+    "predicted_cnt": 6938.7607088685045,
+    "residual": 794.2392911314955
+  },
+  {
+    "forecast_origin": "2012-09-26",
+    "target_start_date": "2012-09-27",
+    "target_end_date": "2012-09-27",
+    "target_period": "2012-09-27",
+    "actual_cnt": 7393.0,
+    "predicted_cnt": 7046.314241826535,
+    "residual": 346.6857581734648
+  },
+  {
+    "forecast_origin": "2012-09-27",
+    "target_start_date": "2012-09-28",
+    "target_end_date": "2012-09-28",
+    "target_period": "2012-09-28",
+    "actual_cnt": 7415.0,
+    "predicted_cnt": 6754.816250622273,
+    "residual": 660.1837493777266
+  },
+  {
+    "forecast_origin": "2012-09-28",
+    "target_start_date": "2012-09-29",
+    "target_end_date": "2012-09-29",
+    "target_period": "2012-09-29",
+    "actual_cnt": 8555.0,
+    "predicted_cnt": 6550.476004362107,
+    "residual": 2004.5239956378928
+  },
+  {
+    "forecast_origin": "2012-09-29",
+    "target_start_date": "2012-09-30",
+    "target_end_date": "2012-09-30",
+    "target_period": "2012-09-30",
+    "actual_cnt": 6889.0,
+    "predicted_cnt": 6814.265628874303,
+    "residual": 74.73437112569718
+  },
+  {
+    "forecast_origin": "2012-09-30",
+    "target_start_date": "2012-10-01",
+    "target_end_date": "2012-10-01",
+    "target_period": "2012-10-01",
+    "actual_cnt": 6778.0,
+    "predicted_cnt": 6874.632315933705,
+    "residual": -96.63231593370529
+  },
+  {
+    "forecast_origin": "2012-10-01",
+    "target_start_date": "2012-10-02",
+    "target_end_date": "2012-10-02",
+    "target_period": "2012-10-02",
+    "actual_cnt": 4639.0,
+    "predicted_cnt": 6408.312558054925,
+    "residual": -1769.312558054925
+  },
+  {
+    "forecast_origin": "2012-10-02",
+    "target_start_date": "2012-10-03",
+    "target_end_date": "2012-10-03",
+    "target_period": "2012-10-03",
+    "actual_cnt": 7572.0,
+    "predicted_cnt": 5558.991406023503,
+    "residual": 2013.0085939764967
+  },
+  {
+    "forecast_origin": "2012-10-03",
+    "target_start_date": "2012-10-04",
+    "target_end_date": "2012-10-04",
+    "target_period": "2012-10-04",
+    "actual_cnt": 7328.0,
+    "predicted_cnt": 6366.54726612568,
+    "residual": 961.4527338743201
+  },
+  {
+    "forecast_origin": "2012-10-04",
+    "target_start_date": "2012-10-05",
+    "target_end_date": "2012-10-05",
+    "target_period": "2012-10-05",
+    "actual_cnt": 8156.0,
+    "predicted_cnt": 6576.6692395210275,
+    "residual": 1579.3307604789725
+  },
+  {
+    "forecast_origin": "2012-10-05",
+    "target_start_date": "2012-10-06",
+    "target_end_date": "2012-10-06",
+    "target_period": "2012-10-06",
+    "actual_cnt": 7965.0,
+    "predicted_cnt": 6794.221229314805,
+    "residual": 1170.778770685195
+  },
+  {
+    "forecast_origin": "2012-10-06",
+    "target_start_date": "2012-10-07",
+    "target_end_date": "2012-10-07",
+    "target_period": "2012-10-07",
+    "actual_cnt": 3510.0,
+    "predicted_cnt": 6574.069427311421,
+    "residual": -3064.0694273114214
+  },
+  {
+    "forecast_origin": "2012-10-07",
+    "target_start_date": "2012-10-08",
+    "target_end_date": "2012-10-08",
+    "target_period": "2012-10-08",
+    "actual_cnt": 5478.0,
+    "predicted_cnt": 6124.503038704396,
+    "residual": -646.5030387043962
+  },
+  {
+    "forecast_origin": "2012-10-08",
+    "target_start_date": "2012-10-09",
+    "target_end_date": "2012-10-09",
+    "target_period": "2012-10-09",
+    "actual_cnt": 6392.0,
+    "predicted_cnt": 5579.838913142682,
+    "residual": 812.161086857318
+  },
+  {
+    "forecast_origin": "2012-10-09",
+    "target_start_date": "2012-10-10",
+    "target_end_date": "2012-10-10",
+    "target_period": "2012-10-10",
+    "actual_cnt": 7691.0,
+    "predicted_cnt": 5886.037425279618,
+    "residual": 1804.9625747203818
+  },
+  {
+    "forecast_origin": "2012-10-10",
+    "target_start_date": "2012-10-11",
+    "target_end_date": "2012-10-11",
+    "target_period": "2012-10-11",
+    "actual_cnt": 7570.0,
+    "predicted_cnt": 6632.3828036785135,
+    "residual": 937.6171963214865
+  },
+  {
+    "forecast_origin": "2012-10-11",
+    "target_start_date": "2012-10-12",
+    "target_end_date": "2012-10-12",
+    "target_period": "2012-10-12",
+    "actual_cnt": 7282.0,
+    "predicted_cnt": 6770.12476605177,
+    "residual": 511.87523394822983
+  },
+  {
+    "forecast_origin": "2012-10-12",
+    "target_start_date": "2012-10-13",
+    "target_end_date": "2012-10-13",
+    "target_period": "2012-10-13",
+    "actual_cnt": 7109.0,
+    "predicted_cnt": 6469.940544724465,
+    "residual": 639.0594552755347
+  },
+  {
+    "forecast_origin": "2012-10-13",
+    "target_start_date": "2012-10-14",
+    "target_end_date": "2012-10-14",
+    "target_period": "2012-10-14",
+    "actual_cnt": 6639.0,
+    "predicted_cnt": 6303.244173705579,
+    "residual": 335.75582629442124
+  },
+  {
+    "forecast_origin": "2012-10-14",
+    "target_start_date": "2012-10-15",
+    "target_end_date": "2012-10-15",
+    "target_period": "2012-10-15",
+    "actual_cnt": 5875.0,
+    "predicted_cnt": 6149.975002825261,
+    "residual": -274.9750028252611
+  },
+  {
+    "forecast_origin": "2012-10-15",
+    "target_start_date": "2012-10-16",
+    "target_end_date": "2012-10-16",
+    "target_period": "2012-10-16",
+    "actual_cnt": 7534.0,
+    "predicted_cnt": 5717.784773290158,
+    "residual": 1816.2152267098418
+  },
+  {
+    "forecast_origin": "2012-10-16",
+    "target_start_date": "2012-10-17",
+    "target_end_date": "2012-10-17",
+    "target_period": "2012-10-17",
+    "actual_cnt": 7461.0,
+    "predicted_cnt": 6341.107204377652,
+    "residual": 1119.8927956223479
+  },
+  {
+    "forecast_origin": "2012-10-17",
+    "target_start_date": "2012-10-18",
+    "target_end_date": "2012-10-18",
+    "target_period": "2012-10-18",
+    "actual_cnt": 7509.0,
+    "predicted_cnt": 6630.034049272538,
+    "residual": 878.9659507274619
+  },
+  {
+    "forecast_origin": "2012-10-18",
+    "target_start_date": "2012-10-19",
+    "target_end_date": "2012-10-19",
+    "target_period": "2012-10-19",
+    "actual_cnt": 5424.0,
+    "predicted_cnt": 6242.077615559102,
+    "residual": -818.077615559102
+  },
+  {
+    "forecast_origin": "2012-10-19",
+    "target_start_date": "2012-10-20",
+    "target_end_date": "2012-10-20",
+    "target_period": "2012-10-20",
+    "actual_cnt": 8090.0,
+    "predicted_cnt": 5995.021016776563,
+    "residual": 2094.9789832234374
+  },
+  {
+    "forecast_origin": "2012-10-20",
+    "target_start_date": "2012-10-21",
+    "target_end_date": "2012-10-21",
+    "target_period": "2012-10-21",
+    "actual_cnt": 6824.0,
+    "predicted_cnt": 6256.3208691477785,
+    "residual": 567.6791308522215
+  },
+  {
+    "forecast_origin": "2012-10-21",
+    "target_start_date": "2012-10-22",
+    "target_end_date": "2012-10-22",
+    "target_period": "2012-10-22",
+    "actual_cnt": 7058.0,
+    "predicted_cnt": 6358.2808527350435,
+    "residual": 699.7191472649565
+  },
+  {
+    "forecast_origin": "2012-10-22",
+    "target_start_date": "2012-10-23",
+    "target_end_date": "2012-10-23",
+    "target_period": "2012-10-23",
+    "actual_cnt": 7466.0,
+    "predicted_cnt": 6428.862772047521,
+    "residual": 1037.1372279524794
+  },
+  {
+    "forecast_origin": "2012-10-23",
+    "target_start_date": "2012-10-24",
+    "target_end_date": "2012-10-24",
+    "target_period": "2012-10-24",
+    "actual_cnt": 7693.0,
+    "predicted_cnt": 6537.195832550527,
+    "residual": 1155.8041674494734
+  },
+  {
+    "forecast_origin": "2012-10-24",
+    "target_start_date": "2012-10-25",
+    "target_end_date": "2012-10-25",
+    "target_period": "2012-10-25",
+    "actual_cnt": 7359.0,
+    "predicted_cnt": 6716.354010164739,
+    "residual": 642.6459898352614
+  },
+  {
+    "forecast_origin": "2012-10-25",
+    "target_start_date": "2012-10-26",
+    "target_end_date": "2012-10-26",
+    "target_period": "2012-10-26",
+    "actual_cnt": 7444.0,
+    "predicted_cnt": 6353.4409391284,
+    "residual": 1090.5590608716002
+  },
+  {
+    "forecast_origin": "2012-10-26",
+    "target_start_date": "2012-10-27",
+    "target_end_date": "2012-10-27",
+    "target_period": "2012-10-27",
+    "actual_cnt": 7852.0,
+    "predicted_cnt": 6119.738026320935,
+    "residual": 1732.2619736790648
+  },
+  {
+    "forecast_origin": "2012-10-27",
+    "target_start_date": "2012-10-28",
+    "target_end_date": "2012-10-28",
+    "target_period": "2012-10-28",
+    "actual_cnt": 4459.0,
+    "predicted_cnt": 6040.8453077077875,
+    "residual": -1581.8453077077875
+  },
+  {
+    "forecast_origin": "2012-10-28",
+    "target_start_date": "2012-10-29",
+    "target_end_date": "2012-10-29",
+    "target_period": "2012-10-29",
+    "actual_cnt": 22.0,
+    "predicted_cnt": 5984.053535819055,
+    "residual": -5962.053535819055
+  },
+  {
+    "forecast_origin": "2012-10-29",
+    "target_start_date": "2012-10-30",
+    "target_end_date": "2012-10-30",
+    "target_period": "2012-10-30",
+    "actual_cnt": 1096.0,
+    "predicted_cnt": 4943.952495396137,
+    "residual": -3847.9524953961372
+  },
+  {
+    "forecast_origin": "2012-10-30",
+    "target_start_date": "2012-10-31",
+    "target_end_date": "2012-10-31",
+    "target_period": "2012-10-31",
+    "actual_cnt": 5566.0,
+    "predicted_cnt": 5205.998123526574,
+    "residual": 360.0018764734259
+  },
+  {
+    "forecast_origin": "2012-10-31",
+    "target_start_date": "2012-11-01",
+    "target_end_date": "2012-11-01",
+    "target_period": "2012-11-01",
+    "actual_cnt": 5986.0,
+    "predicted_cnt": 5391.525679230691,
+    "residual": 594.4743207693091
+  },
+  {
+    "forecast_origin": "2012-11-01",
+    "target_start_date": "2012-11-02",
+    "target_end_date": "2012-11-02",
+    "target_period": "2012-11-02",
+    "actual_cnt": 5847.0,
+    "predicted_cnt": 5638.726994574071,
+    "residual": 208.2730054259291
+  },
+  {
+    "forecast_origin": "2012-11-02",
+    "target_start_date": "2012-11-03",
+    "target_end_date": "2012-11-03",
+    "target_period": "2012-11-03",
+    "actual_cnt": 5138.0,
+    "predicted_cnt": 5730.966463863851,
+    "residual": -592.9664638638505
+  },
+  {
+    "forecast_origin": "2012-11-03",
+    "target_start_date": "2012-11-04",
+    "target_end_date": "2012-11-04",
+    "target_period": "2012-11-04",
+    "actual_cnt": 5107.0,
+    "predicted_cnt": 5172.570447385312,
+    "residual": -65.57044738531204
+  },
+  {
+    "forecast_origin": "2012-11-04",
+    "target_start_date": "2012-11-05",
+    "target_end_date": "2012-11-05",
+    "target_period": "2012-11-05",
+    "actual_cnt": 5259.0,
+    "predicted_cnt": 5566.804250895978,
+    "residual": -307.80425089597793
+  },
+  {
+    "forecast_origin": "2012-11-05",
+    "target_start_date": "2012-11-06",
+    "target_end_date": "2012-11-06",
+    "target_period": "2012-11-06",
+    "actual_cnt": 5686.0,
+    "predicted_cnt": 5375.342391490937,
+    "residual": 310.6576085090628
+  },
+  {
+    "forecast_origin": "2012-11-06",
+    "target_start_date": "2012-11-07",
+    "target_end_date": "2012-11-07",
+    "target_period": "2012-11-07",
+    "actual_cnt": 5035.0,
+    "predicted_cnt": 5401.598969042302,
+    "residual": -366.5989690423021
+  },
+  {
+    "forecast_origin": "2012-11-07",
+    "target_start_date": "2012-11-08",
+    "target_end_date": "2012-11-08",
+    "target_period": "2012-11-08",
+    "actual_cnt": 5315.0,
+    "predicted_cnt": 5081.324112832547,
+    "residual": 233.67588716745286
+  },
+  {
+    "forecast_origin": "2012-11-08",
+    "target_start_date": "2012-11-09",
+    "target_end_date": "2012-11-09",
+    "target_period": "2012-11-09",
+    "actual_cnt": 5992.0,
+    "predicted_cnt": 5477.599668204785,
+    "residual": 514.4003317952147
+  },
+  {
+    "forecast_origin": "2012-11-09",
+    "target_start_date": "2012-11-10",
+    "target_end_date": "2012-11-10",
+    "target_period": "2012-11-10",
+    "actual_cnt": 6536.0,
+    "predicted_cnt": 5302.16482114792,
+    "residual": 1233.8351788520804
+  },
+  {
+    "forecast_origin": "2012-11-10",
+    "target_start_date": "2012-11-11",
+    "target_end_date": "2012-11-11",
+    "target_period": "2012-11-11",
+    "actual_cnt": 6852.0,
+    "predicted_cnt": 5286.312115967275,
+    "residual": 1565.6878840327254
+  },
+  {
+    "forecast_origin": "2012-11-11",
+    "target_start_date": "2012-11-12",
+    "target_end_date": "2012-11-12",
+    "target_period": "2012-11-12",
+    "actual_cnt": 6269.0,
+    "predicted_cnt": 5467.048767507077,
+    "residual": 801.9512324929228
+  },
+  {
+    "forecast_origin": "2012-11-12",
+    "target_start_date": "2012-11-13",
+    "target_end_date": "2012-11-13",
+    "target_period": "2012-11-13",
+    "actual_cnt": 4094.0,
+    "predicted_cnt": 5105.528304398061,
+    "residual": -1011.5283043980608
+  },
+  {
+    "forecast_origin": "2012-11-13",
+    "target_start_date": "2012-11-14",
+    "target_end_date": "2012-11-14",
+    "target_period": "2012-11-14",
+    "actual_cnt": 5495.0,
+    "predicted_cnt": 4810.426269769669,
+    "residual": 684.5737302303314
+  },
+  {
+    "forecast_origin": "2012-11-14",
+    "target_start_date": "2012-11-15",
+    "target_end_date": "2012-11-15",
+    "target_period": "2012-11-15",
+    "actual_cnt": 5445.0,
+    "predicted_cnt": 5462.675830662251,
+    "residual": -17.67583066225143
+  },
+  {
+    "forecast_origin": "2012-11-15",
+    "target_start_date": "2012-11-16",
+    "target_end_date": "2012-11-16",
+    "target_period": "2012-11-16",
+    "actual_cnt": 5698.0,
+    "predicted_cnt": 5166.800279080869,
+    "residual": 531.1997209191313
+  },
+  {
+    "forecast_origin": "2012-11-16",
+    "target_start_date": "2012-11-17",
+    "target_end_date": "2012-11-17",
+    "target_period": "2012-11-17",
+    "actual_cnt": 5629.0,
+    "predicted_cnt": 5420.844884574414,
+    "residual": 208.1551154255858
+  },
+  {
+    "forecast_origin": "2012-11-17",
+    "target_start_date": "2012-11-18",
+    "target_end_date": "2012-11-18",
+    "target_period": "2012-11-18",
+    "actual_cnt": 4669.0,
+    "predicted_cnt": 5319.968194603921,
+    "residual": -650.9681946039209
+  },
+  {
+    "forecast_origin": "2012-11-18",
+    "target_start_date": "2012-11-19",
+    "target_end_date": "2012-11-19",
+    "target_period": "2012-11-19",
+    "actual_cnt": 5499.0,
+    "predicted_cnt": 5417.173799932004,
+    "residual": 81.82620006799607
+  },
+  {
+    "forecast_origin": "2012-11-19",
+    "target_start_date": "2012-11-20",
+    "target_end_date": "2012-11-20",
+    "target_period": "2012-11-20",
+    "actual_cnt": 5634.0,
+    "predicted_cnt": 5023.805521667004,
+    "residual": 610.1944783329964
+  },
+  {
+    "forecast_origin": "2012-11-20",
+    "target_start_date": "2012-11-21",
+    "target_end_date": "2012-11-21",
+    "target_period": "2012-11-21",
+    "actual_cnt": 5146.0,
+    "predicted_cnt": 5168.760656774045,
+    "residual": -22.760656774044946
+  },
+  {
+    "forecast_origin": "2012-11-21",
+    "target_start_date": "2012-11-22",
+    "target_end_date": "2012-11-22",
+    "target_period": "2012-11-22",
+    "actual_cnt": 2425.0,
+    "predicted_cnt": 5688.501169145108,
+    "residual": -3263.501169145108
+  },
+  {
+    "forecast_origin": "2012-11-22",
+    "target_start_date": "2012-11-23",
+    "target_end_date": "2012-11-23",
+    "target_period": "2012-11-23",
+    "actual_cnt": 3910.0,
+    "predicted_cnt": 4984.5424854159355,
+    "residual": -1074.5424854159355
+  },
+  {
+    "forecast_origin": "2012-11-23",
+    "target_start_date": "2012-11-24",
+    "target_end_date": "2012-11-24",
+    "target_period": "2012-11-24",
+    "actual_cnt": 2277.0,
+    "predicted_cnt": 4838.215548276901,
+    "residual": -2561.2155482769012
+  },
+  {
+    "forecast_origin": "2012-11-24",
+    "target_start_date": "2012-11-25",
+    "target_end_date": "2012-11-25",
+    "target_period": "2012-11-25",
+    "actual_cnt": 2424.0,
+    "predicted_cnt": 4555.744079172611,
+    "residual": -2131.7440791726112
+  },
+  {
+    "forecast_origin": "2012-11-25",
+    "target_start_date": "2012-11-26",
+    "target_end_date": "2012-11-26",
+    "target_period": "2012-11-26",
+    "actual_cnt": 5087.0,
+    "predicted_cnt": 4605.8021386265755,
+    "residual": 481.19786137342453
+  },
+  {
+    "forecast_origin": "2012-11-26",
+    "target_start_date": "2012-11-27",
+    "target_end_date": "2012-11-27",
+    "target_period": "2012-11-27",
+    "actual_cnt": 3959.0,
+    "predicted_cnt": 4821.243485927582,
+    "residual": -862.2434859275818
+  },
+  {
+    "forecast_origin": "2012-11-27",
+    "target_start_date": "2012-11-28",
+    "target_end_date": "2012-11-28",
+    "target_period": "2012-11-28",
+    "actual_cnt": 5260.0,
+    "predicted_cnt": 4412.541262805462,
+    "residual": 847.4587371945381
+  },
+  {
+    "forecast_origin": "2012-11-28",
+    "target_start_date": "2012-11-29",
+    "target_end_date": "2012-11-29",
+    "target_period": "2012-11-29",
+    "actual_cnt": 5323.0,
+    "predicted_cnt": 4997.067634403706,
+    "residual": 325.9323655962944
+  },
+  {
+    "forecast_origin": "2012-11-29",
+    "target_start_date": "2012-11-30",
+    "target_end_date": "2012-11-30",
+    "target_period": "2012-11-30",
+    "actual_cnt": 5668.0,
+    "predicted_cnt": 5002.570562541485,
+    "residual": 665.4294374585152
+  },
+  {
+    "forecast_origin": "2012-11-30",
+    "target_start_date": "2012-12-01",
+    "target_end_date": "2012-12-01",
+    "target_period": "2012-12-01",
+    "actual_cnt": 5191.0,
+    "predicted_cnt": 4881.089100897312,
+    "residual": 309.91089910268784
+  },
+  {
+    "forecast_origin": "2012-12-01",
+    "target_start_date": "2012-12-02",
+    "target_end_date": "2012-12-02",
+    "target_period": "2012-12-02",
+    "actual_cnt": 4649.0,
+    "predicted_cnt": 4369.783992022276,
+    "residual": 279.2160079777241
+  },
+  {
+    "forecast_origin": "2012-12-02",
+    "target_start_date": "2012-12-03",
+    "target_end_date": "2012-12-03",
+    "target_period": "2012-12-03",
+    "actual_cnt": 6234.0,
+    "predicted_cnt": 4487.082775175571,
+    "residual": 1746.9172248244286
+  },
+  {
+    "forecast_origin": "2012-12-03",
+    "target_start_date": "2012-12-04",
+    "target_end_date": "2012-12-04",
+    "target_period": "2012-12-04",
+    "actual_cnt": 6606.0,
+    "predicted_cnt": 5175.895691812039,
+    "residual": 1430.1043081879607
+  },
+  {
+    "forecast_origin": "2012-12-04",
+    "target_start_date": "2012-12-05",
+    "target_end_date": "2012-12-05",
+    "target_period": "2012-12-05",
+    "actual_cnt": 5729.0,
+    "predicted_cnt": 5349.420095324517,
+    "residual": 379.5799046754828
+  },
+  {
+    "forecast_origin": "2012-12-05",
+    "target_start_date": "2012-12-06",
+    "target_end_date": "2012-12-06",
+    "target_period": "2012-12-06",
+    "actual_cnt": 5375.0,
+    "predicted_cnt": 5433.465278327466,
+    "residual": -58.46527832746597
+  },
+  {
+    "forecast_origin": "2012-12-06",
+    "target_start_date": "2012-12-07",
+    "target_end_date": "2012-12-07",
+    "target_period": "2012-12-07",
+    "actual_cnt": 5008.0,
+    "predicted_cnt": 5430.139571547509,
+    "residual": -422.13957154750915
+  },
+  {
+    "forecast_origin": "2012-12-07",
+    "target_start_date": "2012-12-08",
+    "target_end_date": "2012-12-08",
+    "target_period": "2012-12-08",
+    "actual_cnt": 5582.0,
+    "predicted_cnt": 4756.845078706741,
+    "residual": 825.1549212932587
+  },
+  {
+    "forecast_origin": "2012-12-08",
+    "target_start_date": "2012-12-09",
+    "target_end_date": "2012-12-09",
+    "target_period": "2012-12-09",
+    "actual_cnt": 3228.0,
+    "predicted_cnt": 4680.05791670084,
+    "residual": -1452.05791670084
+  },
+  {
+    "forecast_origin": "2012-12-09",
+    "target_start_date": "2012-12-10",
+    "target_end_date": "2012-12-10",
+    "target_period": "2012-12-10",
+    "actual_cnt": 5170.0,
+    "predicted_cnt": 4717.01381033659,
+    "residual": 452.9861896634102
+  },
+  {
+    "forecast_origin": "2012-12-10",
+    "target_start_date": "2012-12-11",
+    "target_end_date": "2012-12-11",
+    "target_period": "2012-12-11",
+    "actual_cnt": 5501.0,
+    "predicted_cnt": 4840.844026386738,
+    "residual": 660.1559736132622
+  },
+  {
+    "forecast_origin": "2012-12-11",
+    "target_start_date": "2012-12-12",
+    "target_end_date": "2012-12-12",
+    "target_period": "2012-12-12",
+    "actual_cnt": 5319.0,
+    "predicted_cnt": 5027.525615751743,
+    "residual": 291.4743842482567
+  },
+  {
+    "forecast_origin": "2012-12-12",
+    "target_start_date": "2012-12-13",
+    "target_end_date": "2012-12-13",
+    "target_period": "2012-12-13",
+    "actual_cnt": 5532.0,
+    "predicted_cnt": 5263.526424109937,
+    "residual": 268.47357589006333
+  },
+  {
+    "forecast_origin": "2012-12-13",
+    "target_start_date": "2012-12-14",
+    "target_end_date": "2012-12-14",
+    "target_period": "2012-12-14",
+    "actual_cnt": 5611.0,
+    "predicted_cnt": 5640.078915417195,
+    "residual": -29.078915417195276
+  },
+  {
+    "forecast_origin": "2012-12-14",
+    "target_start_date": "2012-12-15",
+    "target_end_date": "2012-12-15",
+    "target_period": "2012-12-15",
+    "actual_cnt": 5047.0,
+    "predicted_cnt": 5354.301620721818,
+    "residual": -307.3016207218179
+  },
+  {
+    "forecast_origin": "2012-12-15",
+    "target_start_date": "2012-12-16",
+    "target_end_date": "2012-12-16",
+    "target_period": "2012-12-16",
+    "actual_cnt": 3786.0,
+    "predicted_cnt": 5162.545704662801,
+    "residual": -1376.5457046628007
+  },
+  {
+    "forecast_origin": "2012-12-16",
+    "target_start_date": "2012-12-17",
+    "target_end_date": "2012-12-17",
+    "target_period": "2012-12-17",
+    "actual_cnt": 4585.0,
+    "predicted_cnt": 4709.052550077438,
+    "residual": -124.05255007743835
+  },
+  {
+    "forecast_origin": "2012-12-17",
+    "target_start_date": "2012-12-18",
+    "target_end_date": "2012-12-18",
+    "target_period": "2012-12-18",
+    "actual_cnt": 5557.0,
+    "predicted_cnt": 4795.525087535381,
+    "residual": 761.4749124646187
+  },
+  {
+    "forecast_origin": "2012-12-18",
+    "target_start_date": "2012-12-19",
+    "target_end_date": "2012-12-19",
+    "target_period": "2012-12-19",
+    "actual_cnt": 5267.0,
+    "predicted_cnt": 5342.643846392632,
+    "residual": -75.64384639263244
+  },
+  {
+    "forecast_origin": "2012-12-19",
+    "target_start_date": "2012-12-20",
+    "target_end_date": "2012-12-20",
+    "target_period": "2012-12-20",
+    "actual_cnt": 4128.0,
+    "predicted_cnt": 5485.076382279397,
+    "residual": -1357.076382279397
+  },
+  {
+    "forecast_origin": "2012-12-20",
+    "target_start_date": "2012-12-21",
+    "target_end_date": "2012-12-21",
+    "target_period": "2012-12-21",
+    "actual_cnt": 3623.0,
+    "predicted_cnt": 4998.351126968861,
+    "residual": -1375.3511269688606
+  },
+  {
+    "forecast_origin": "2012-12-21",
+    "target_start_date": "2012-12-22",
+    "target_end_date": "2012-12-22",
+    "target_period": "2012-12-22",
+    "actual_cnt": 1749.0,
+    "predicted_cnt": 4157.293614208698,
+    "residual": -2408.2936142086983
+  },
+  {
+    "forecast_origin": "2012-12-22",
+    "target_start_date": "2012-12-23",
+    "target_end_date": "2012-12-23",
+    "target_period": "2012-12-23",
+    "actual_cnt": 1787.0,
+    "predicted_cnt": 3875.747082740069,
+    "residual": -2088.747082740069
+  },
+  {
+    "forecast_origin": "2012-12-23",
+    "target_start_date": "2012-12-24",
+    "target_end_date": "2012-12-24",
+    "target_period": "2012-12-24",
+    "actual_cnt": 920.0,
+    "predicted_cnt": 3771.8336567580704,
+    "residual": -2851.8336567580704
+  },
+  {
+    "forecast_origin": "2012-12-24",
+    "target_start_date": "2012-12-25",
+    "target_end_date": "2012-12-25",
+    "target_period": "2012-12-25",
+    "actual_cnt": 1013.0,
+    "predicted_cnt": 3528.8878405392174,
+    "residual": -2515.8878405392174
+  },
+  {
+    "forecast_origin": "2012-12-25",
+    "target_start_date": "2012-12-26",
+    "target_end_date": "2012-12-26",
+    "target_period": "2012-12-26",
+    "actual_cnt": 441.0,
+    "predicted_cnt": 2975.4003971219067,
+    "residual": -2534.4003971219067
+  },
+  {
+    "forecast_origin": "2012-12-26",
+    "target_start_date": "2012-12-27",
+    "target_end_date": "2012-12-27",
+    "target_period": "2012-12-27",
+    "actual_cnt": 2114.0,
+    "predicted_cnt": 2574.2902452051644,
+    "residual": -460.2902452051644
+  },
+  {
+    "forecast_origin": "2012-12-27",
+    "target_start_date": "2012-12-28",
+    "target_end_date": "2012-12-28",
+    "target_period": "2012-12-28",
+    "actual_cnt": 3095.0,
+    "predicted_cnt": 3004.6495559513573,
+    "residual": 90.35044404864266
+  },
+  {
+    "forecast_origin": "2012-12-28",
+    "target_start_date": "2012-12-29",
+    "target_end_date": "2012-12-29",
+    "target_period": "2012-12-29",
+    "actual_cnt": 1341.0,
+    "predicted_cnt": 2976.2367941141133,
+    "residual": -1635.2367941141133
+  },
+  {
+    "forecast_origin": "2012-12-29",
+    "target_start_date": "2012-12-30",
+    "target_end_date": "2012-12-30",
+    "target_period": "2012-12-30",
+    "actual_cnt": 1796.0,
+    "predicted_cnt": 2731.6641880571847,
+    "residual": -935.6641880571847
+  },
+  {
+    "forecast_origin": "2012-12-30",
+    "target_start_date": "2012-12-31",
+    "target_end_date": "2012-12-31",
+    "target_period": "2012-12-31",
+    "actual_cnt": 2729.0,
+    "predicted_cnt": 2846.194631248713,
+    "residual": -117.194631248713
+  }
+]

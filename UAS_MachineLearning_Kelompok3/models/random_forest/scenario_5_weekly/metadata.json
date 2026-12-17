@@ -1,0 +1,561 @@
+{
+  "model": {
+    "name": "Random Forest Regressor",
+    "family": "random_forest",
+    "artifact_path": "models/random_forest/scenario_5_weekly/model.joblib",
+    "random_seed": 42,
+    "hyperparameters": {
+      "n_estimators": 100,
+      "max_depth": 10,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": -1
+    },
+    "target_scaling": {
+      "method": null,
+      "fit_on": null
+    }
+  },
+  "metrics": {
+    "mse": 129839147.29198389,
+    "rmse": 11394.698209780892,
+    "mae": 10140.710537968394,
+    "mape": 26.84308431899861,
+    "smape": 27.186450237432275,
+    "n_samples": 141,
+    "zero_actual_excluded_count": 0,
+    "train_time_sec": 0.1450956000480801,
+    "inference_time_sec": 0.032160300004761666
+  },
+  "split_metrics": {
+    "train": {
+      "mse": 1524601.6819348694,
+      "rmse": 1234.7476187200643,
+      "mae": 899.4054666163806,
+      "mape": 3.920419713166877,
+      "smape": 3.8433110995544917,
+      "n_samples": 433,
+      "zero_actual_excluded_count": 0
+    },
+    "val": {
+      "mse": 59201271.90932369,
+      "rmse": 7694.236278495981,
+      "mae": 7031.049302593922,
+      "mape": 15.345635412502398,
+      "smape": 16.663796534690746,
+      "n_samples": 111,
+      "zero_actual_excluded_count": 0
+    },
+    "test": {
+      "mse": 129839147.29198389,
+      "rmse": 11394.698209780892,
+      "mae": 10140.710537968394,
+      "mape": 26.84308431899861,
+      "smape": 27.186450237432275,
+      "n_samples": 141,
+      "zero_actual_excluded_count": 0
+    }
+  },
+  "overfitting_summary": {
+    "val_to_train_rmse_ratio": 6.231424269902058,
+    "test_to_train_rmse_ratio": 9.228362166507033,
+    "val_minus_train_rmse": 6459.488659775917,
+    "test_minus_val_rmse": 3700.461931284911
+  },
+  "scenario": {
+    "scenario_id": 5,
+    "model_type": "Random Forest Regressor",
+    "use_pca": false,
+    "horizon": "weekly",
+    "split_strategy": "chronological_80_20",
+    "input_representation": "origin-t tabular (29 features)",
+    "fair_comparison_note": "LSTM consumes 14-day 3D sequences while Random Forest consumes origin-t 2D engineered features (including causal lags & rolling means); both evaluate identical chronological targets and leakage rules.",
+    "academic_status": "Initial group proposal \u2014 pending lecturer/coordinator confirmation"
+  },
+  "preprocessing": {
+    "scaler": "MinMaxScaler",
+    "scaler_feature_range": [
+      0.0,
+      1.0
+    ],
+    "imputation_strategy": "median",
+    "input_columns": [
+      "yr",
+      "holiday",
+      "workingday",
+      "season",
+      "weathersit",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14"
+    ],
+    "numeric_columns": [
+      "yr",
+      "holiday",
+      "workingday",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14"
+    ],
+    "categorical_columns": [
+      "season",
+      "weathersit"
+    ],
+    "encoded_feature_names": [
+      "yr",
+      "holiday",
+      "workingday",
+      "mnth_sin",
+      "mnth_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "next_day_mnth_sin",
+      "next_day_mnth_cos",
+      "next_day_weekday_sin",
+      "next_day_weekday_cos",
+      "next_day_is_weekend",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "cnt_origin",
+      "cnt_lag_1",
+      "cnt_lag_7",
+      "cnt_lag_14",
+      "cnt_rolling_mean_7",
+      "cnt_rolling_mean_14",
+      "season_1.0",
+      "season_2.0",
+      "season_3.0",
+      "season_4.0",
+      "weathersit_1.0",
+      "weathersit_2.0",
+      "weathersit_3.0"
+    ],
+    "n_features_before_pca": 29,
+    "n_features_after_pca": 29,
+    "numeric_imputer_statistics": {
+      "yr": 0.0,
+      "holiday": 0.0,
+      "workingday": 1.0,
+      "mnth_sin": 0.49999999999999994,
+      "mnth_cos": 6.123233995736766e-17,
+      "weekday_sin": 0.0,
+      "weekday_cos": -0.22252093395631434,
+      "next_day_mnth_sin": 0.49999999999999994,
+      "next_day_mnth_cos": 6.123233995736766e-17,
+      "next_day_weekday_sin": 0.0,
+      "next_day_weekday_cos": -0.22252093395631434,
+      "next_day_is_weekend": 0.0,
+      "temp": 0.445833,
+      "atemp": 0.43875,
+      "hum": 0.634167,
+      "windspeed": 0.189067,
+      "cnt_origin": 3867.0,
+      "cnt_lag_1": 3855.0,
+      "cnt_lag_7": 3811.0,
+      "cnt_lag_14": 3761.0,
+      "cnt_rolling_mean_7": 3843.285714285714,
+      "cnt_rolling_mean_14": 3787.0714285714284
+    },
+    "numeric_scaler_data_min": {
+      "yr": 0.0,
+      "holiday": 0.0,
+      "workingday": 0.0,
+      "mnth_sin": -1.0,
+      "mnth_cos": -1.0,
+      "weekday_sin": -0.9749279121818236,
+      "weekday_cos": -0.9009688679024191,
+      "next_day_mnth_sin": -1.0,
+      "next_day_mnth_cos": -1.0,
+      "next_day_weekday_sin": -0.9749279121818236,
+      "next_day_weekday_cos": -0.9009688679024191,
+      "next_day_is_weekend": 0.0,
+      "temp": 0.0591304,
+      "atemp": 0.0790696,
+      "hum": 0.187917,
+      "windspeed": 0.0223917,
+      "cnt_origin": 431.0,
+      "cnt_lag_1": 431.0,
+      "cnt_lag_7": 431.0,
+      "cnt_lag_14": 431.0,
+      "cnt_rolling_mean_7": 1022.7142857142857,
+      "cnt_rolling_mean_14": 1176.357142857143
+    },
+    "numeric_scaler_data_max": {
+      "yr": 1.0,
+      "holiday": 1.0,
+      "workingday": 1.0,
+      "mnth_sin": 1.0,
+      "mnth_cos": 1.0,
+      "weekday_sin": 0.9749279121818236,
+      "weekday_cos": 1.0,
+      "next_day_mnth_sin": 1.0,
+      "next_day_mnth_cos": 1.0,
+      "next_day_weekday_sin": 0.9749279121818236,
+      "next_day_weekday_cos": 1.0,
+      "next_day_is_weekend": 1.0,
+      "temp": 0.849167,
+      "atemp": 0.840896,
+      "hum": 0.9725,
+      "windspeed": 0.507463,
+      "cnt_origin": 8362.0,
+      "cnt_lag_1": 8362.0,
+      "cnt_lag_7": 8362.0,
+      "cnt_lag_14": 8362.0,
+      "cnt_rolling_mean_7": 6776.714285714285,
+      "cnt_rolling_mean_14": 6082.571428571428
+    },
+    "numeric_scaler_scale": {
+      "yr": 1.0,
+      "holiday": 1.0,
+      "workingday": 1.0,
+      "mnth_sin": 0.5,
+      "mnth_cos": 0.5,
+      "weekday_sin": 0.512858431636277,
+      "weekday_cos": 0.5260475418008436,
+      "next_day_mnth_sin": 0.5,
+      "next_day_mnth_cos": 0.5,
+      "next_day_weekday_sin": 0.512858431636277,
+      "next_day_weekday_cos": 0.5260475418008436,
+      "next_day_is_weekend": 1.0,
+      "temp": 1.265764143078941,
+      "atemp": 1.3126350045102138,
+      "hum": 1.2745624108602913,
+      "windspeed": 2.0615526006176825,
+      "cnt_origin": 0.00012608750472828143,
+      "cnt_lag_1": 0.00012608750472828143,
+      "cnt_lag_7": 0.00012608750472828143,
+      "cnt_lag_14": 0.00012608750472828143,
+      "cnt_rolling_mean_7": 0.0001737921445950643,
+      "cnt_rolling_mean_14": 0.0002038231397498799
+    },
+    "numeric_scaler_min": {
+      "yr": 0.0,
+      "holiday": 0.0,
+      "workingday": 0.0,
+      "mnth_sin": 0.5,
+      "mnth_cos": 0.5,
+      "weekday_sin": 0.5,
+      "weekday_cos": 0.47395245819915655,
+      "next_day_mnth_sin": 0.5,
+      "next_day_mnth_cos": 0.5,
+      "next_day_weekday_sin": 0.5,
+      "next_day_weekday_cos": 0.47395245819915655,
+      "next_day_is_weekend": 0.0,
+      "temp": -0.07484514008591502,
+      "atemp": -0.10378952475262081,
+      "hum": -0.23951194456163336,
+      "windspeed": -0.04616166736725096,
+      "cnt_origin": -0.0543437145378893,
+      "cnt_lag_1": -0.0543437145378893,
+      "cnt_lag_7": -0.0543437145378893,
+      "cnt_lag_14": -0.0543437145378893,
+      "cnt_rolling_mean_7": -0.17773970902229505,
+      "cnt_rolling_mean_14": -0.2397688063243409
+    },
+    "pca_enabled": false,
+    "pca_variance_threshold": null,
+    "pca_n_components": null,
+    "pca_explained_variance_ratio": null,
+    "pca_cumulative_explained_variance": null,
+    "horizon": "weekly",
+    "horizon_steps": 7,
+    "window_size": 14,
+    "dropped_columns": [
+      "instant",
+      "casual",
+      "registered"
+    ],
+    "feature_groups": {
+      "calendar_at_origin": [
+        "yr",
+        "holiday",
+        "workingday",
+        "season",
+        "weathersit"
+      ],
+      "cyclical_at_origin": [
+        "mnth_sin",
+        "mnth_cos",
+        "weekday_sin",
+        "weekday_cos"
+      ],
+      "deterministic_next_day_calendar": [
+        "next_day_mnth_sin",
+        "next_day_mnth_cos",
+        "next_day_weekday_sin",
+        "next_day_weekday_cos",
+        "next_day_is_weekend"
+      ],
+      "historical_weather_at_origin": [
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed"
+      ],
+      "causal_target_history": [
+        "cnt_origin",
+        "cnt_lag_1",
+        "cnt_lag_7",
+        "cnt_lag_14",
+        "cnt_rolling_mean_7",
+        "cnt_rolling_mean_14"
+      ],
+      "optional_weather_forecast": []
+    },
+    "uses_future_actual_weather": false,
+    "uses_optional_weather_forecast": false,
+    "zero_humidity_masked_as_nan": 1,
+    "first_valid_feature_index": 14,
+    "fit_row_range_inclusive": [
+      14,
+      466
+    ],
+    "artifact_path": null,
+    "split_boundaries": {
+      "total_rows": 731,
+      "train_outer": {
+        "start_idx": 0,
+        "end_idx": 583,
+        "rows": 584,
+        "start_date": "2011-01-01",
+        "end_date": "2012-08-06"
+      },
+      "train_inner": {
+        "start_idx": 0,
+        "end_idx": 466,
+        "rows": 467,
+        "start_date": "2011-01-01",
+        "end_date": "2012-04-11"
+      },
+      "validation": {
+        "start_idx": 467,
+        "end_idx": 583,
+        "rows": 117,
+        "start_date": "2012-04-12",
+        "end_date": "2012-08-06"
+      },
+      "test": {
+        "start_idx": 584,
+        "end_idx": 730,
+        "rows": 147,
+        "start_date": "2012-08-07",
+        "end_date": "2012-12-31"
+      }
+    }
+  },
+  "tuning": {
+    "selected_on": "validation_rmse",
+    "tuning_time_sec": 4.001774500007741,
+    "trials": [
+      {
+        "trial": 1,
+        "params": {
+          "n_estimators": 100,
+          "max_depth": 6,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "val_rmse": 8083.686185722945,
+        "val_mae": 7325.686922428293,
+        "val_smape": 17.45923359422138,
+        "train_time_sec": 0.14937419997295365
+      },
+      {
+        "trial": 2,
+        "params": {
+          "n_estimators": 100,
+          "max_depth": 10,
+          "min_samples_split": 5,
+          "min_samples_leaf": 2,
+          "max_features": 0.7
+        },
+        "val_rmse": 7694.236278495982,
+        "val_mae": 7031.049302593924,
+        "val_smape": 16.663796534690754,
+        "train_time_sec": 0.14857430005213246
+      },
+      {
+        "trial": 3,
+        "params": {
+          "n_estimators": 100,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt"
+        },
+        "val_rmse": 8208.96501495038,
+        "val_mae": 7526.817297297298,
+        "val_smape": 17.942273160574302,
+        "train_time_sec": 0.14862569997785613
+      },
+      {
+        "trial": 4,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 6,
+          "min_samples_split": 5,
+          "min_samples_leaf": 2,
+          "max_features": 1.0
+        },
+        "val_rmse": 7996.5159537579375,
+        "val_mae": 7268.9935616236135,
+        "val_smape": 17.29195305244628,
+        "train_time_sec": 0.28094509994843975
+      },
+      {
+        "trial": 5,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "val_rmse": 8369.615062593652,
+        "val_mae": 7602.357181458371,
+        "val_smape": 18.1729359429096,
+        "train_time_sec": 0.33252950001042336
+      },
+      {
+        "trial": 6,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "min_samples_split": 5,
+          "min_samples_leaf": 2,
+          "max_features": 0.7
+        },
+        "val_rmse": 7801.802245799263,
+        "val_mae": 7133.945984273989,
+        "val_smape": 16.929218068240896,
+        "train_time_sec": 0.30903960001887754
+      },
+      {
+        "trial": 7,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 15,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 0.7
+        },
+        "val_rmse": 8243.567506483598,
+        "val_mae": 7521.17111111111,
+        "val_smape": 17.93855055812109,
+        "train_time_sec": 0.26050500001292676
+      },
+      {
+        "trial": 8,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "val_rmse": 8403.493614717858,
+        "val_mae": 7659.620855855856,
+        "val_smape": 18.322880684642577,
+        "train_time_sec": 0.28065690002404153
+      },
+      {
+        "trial": 9,
+        "params": {
+          "n_estimators": 200,
+          "max_depth": null,
+          "min_samples_split": 10,
+          "min_samples_leaf": 4,
+          "max_features": "sqrt"
+        },
+        "val_rmse": 7994.91709609537,
+        "val_mae": 7387.2726777824755,
+        "val_smape": 17.588926134841827,
+        "train_time_sec": 0.2692739000194706
+      },
+      {
+        "trial": 10,
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 10,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "val_rmse": 8435.029836351136,
+        "val_mae": 7673.219440338285,
+        "val_smape": 18.35638429329977,
+        "train_time_sec": 0.43144820001907647
+      },
+      {
+        "trial": 11,
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 15,
+          "min_samples_split": 5,
+          "min_samples_leaf": 2,
+          "max_features": 0.7
+        },
+        "val_rmse": 7862.548930761266,
+        "val_mae": 7187.751085430672,
+        "val_smape": 17.064004307124197,
+        "train_time_sec": 0.42115549999289215
+      },
+      {
+        "trial": 12,
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 2,
+          "max_features": 1.0
+        },
+        "val_rmse": 8026.881750460605,
+        "val_mae": 7304.821692978691,
+        "val_smape": 17.387421863116863,
+        "train_time_sec": 0.39527939999243245
+      }
+    ]
+  },
+  "artifact_files": {
+    "bundle_dir": "models/random_forest/scenario_5_weekly",
+    "model_file": "models/random_forest/scenario_5_weekly/model.joblib",
+    "preprocessor_file": "models/random_forest/scenario_5_weekly/preprocessor.joblib",
+    "target_scaler_file": null
+  }
+}

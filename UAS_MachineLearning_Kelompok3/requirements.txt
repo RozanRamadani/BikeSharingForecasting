@@ -1,0 +1,25 @@
+# Bike Sharing Forecasting — Backend, ML Engineering & Streamlit UI (Python 3.11–3.12, CPU-Only)
+# Deliberately excludes GPU/CUDA dependencies for standard CPU hardware.
+
+# Deep Learning (CPU-only; Keras 3)
+tensorflow-cpu>=2.18.0; python_version < "3.12"
+tensorflow>=2.18.0; python_version >= "3.12"
+
+# Core Scientific Computing & Tabular ML
+numpy>=1.26.4
+pandas>=2.2.3
+scikit-learn>=1.5.2
+joblib>=1.4.2
+
+# Visualization
+matplotlib>=3.9.2
+seaborn>=0.13.2
+
+# Configuration Management
+PyYAML>=6.0.2
+
+# Web UI (Streamlit)
+streamlit>=1.38.0
+
+# Testing
+pytest>=8.3.0

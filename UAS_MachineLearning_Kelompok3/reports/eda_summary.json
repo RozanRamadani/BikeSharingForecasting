@@ -1,0 +1,508 @@
+{
+  "dataset_shape": {
+    "rows": 731,
+    "columns": 16
+  },
+  "target_distribution": {
+    "mean": 4504.3488372093025,
+    "std": 1937.2114516187676,
+    "median": 4548.0,
+    "q1": 3152.0,
+    "q3": 5956.0,
+    "iqr": 2804.0,
+    "min": 22,
+    "min_date": "2012-10-29",
+    "max": 8714,
+    "max_date": "2012-09-15",
+    "skew": -0.04735278011900183,
+    "kurtosis": -0.8119223847191548
+  },
+  "time_trend": {
+    "year_2011": {
+      "count": 365,
+      "mean": 3405.7616438356163,
+      "median": 3740.0,
+      "std": 1378.7536658345598,
+      "sum": 1243103.0
+    },
+    "year_2012": {
+      "count": 366,
+      "mean": 5599.934426229508,
+      "median": 5927.0,
+      "std": 1788.6678676863905,
+      "sum": 2049576.0
+    },
+    "yoy_mean_growth_percent": 64.42531838260953,
+    "observational_chronological_split_80_20": {
+      "train_rows": 584,
+      "train_start": "2011-01-01",
+      "train_end": "2012-08-06",
+      "train_cnt_mean": 4153.5993150684935,
+      "test_rows": 147,
+      "test_start": "2012-08-07",
+      "test_end": "2012-12-31",
+      "test_cnt_mean": 5897.802721088436
+    }
+  },
+  "monthly_pattern": {
+    "by_month": {
+      "1": {
+        "count": 62,
+        "mean": 2176.3387096774195,
+        "median": 1939.0,
+        "std": 1161.6743702137112,
+        "min": 431.0,
+        "max": 4521.0
+      },
+      "2": {
+        "count": 57,
+        "mean": 2655.2982456140353,
+        "median": 2402.0,
+        "std": 1145.3133065565241,
+        "min": 1005.0,
+        "max": 5062.0
+      },
+      "3": {
+        "count": 62,
+        "mean": 3692.2580645161293,
+        "median": 3216.5,
+        "std": 1899.3018124916052,
+        "min": 605.0,
+        "max": 8362.0
+      },
+      "4": {
+        "count": 60,
+        "mean": 4484.9,
+        "median": 4293.5,
+        "std": 1776.1607777660718,
+        "min": 795.0,
+        "max": 7460.0
+      },
+      "5": {
+        "count": 62,
+        "mean": 5349.774193548387,
+        "median": 4890.5,
+        "std": 1298.7115609970413,
+        "min": 2633.0,
+        "max": 8294.0
+      },
+      "6": {
+        "count": 60,
+        "mean": 5772.366666666667,
+        "median": 5308.5,
+        "std": 1240.4000306990451,
+        "min": 3767.0,
+        "max": 8120.0
+      },
+      "7": {
+        "count": 62,
+        "mean": 5563.677419354839,
+        "median": 5446.5,
+        "std": 1273.7518709160286,
+        "min": 3285.0,
+        "max": 8173.0
+      },
+      "8": {
+        "count": 62,
+        "mean": 5664.419354838709,
+        "median": 5229.5,
+        "std": 1494.5161457084298,
+        "min": 1115.0,
+        "max": 7865.0
+      },
+      "9": {
+        "count": 60,
+        "mean": 5766.516666666666,
+        "median": 5384.0,
+        "std": 1810.1306488259922,
+        "min": 1842.0,
+        "max": 8714.0
+      },
+      "10": {
+        "count": 62,
+        "mean": 5199.225806451613,
+        "median": 5013.0,
+        "std": 1988.3925167417483,
+        "min": 22.0,
+        "max": 8156.0
+      },
+      "11": {
+        "count": 60,
+        "mean": 4247.183333333333,
+        "median": 4081.0,
+        "std": 1285.712708659691,
+        "min": 1495.0,
+        "max": 6852.0
+      },
+      "12": {
+        "count": 62,
+        "mean": 3403.8064516129034,
+        "median": 3444.0,
+        "std": 1549.6393534817491,
+        "min": 441.0,
+        "max": 6606.0
+      }
+    },
+    "peak_month": 6,
+    "trough_month": 1
+  },
+  "weekday_pattern": {
+    "Sun": {
+      "weekday_code": 0,
+      "count": 105,
+      "mean": 4228.828571428571,
+      "median": 4334.0,
+      "std": 1872.4966286153422
+    },
+    "Mon": {
+      "weekday_code": 1,
+      "count": 105,
+      "mean": 4338.1238095238095,
+      "median": 4359.0,
+      "std": 1793.0740133123668
+    },
+    "Tue": {
+      "weekday_code": 2,
+      "count": 104,
+      "mean": 4510.663461538462,
+      "median": 4576.5,
+      "std": 1826.9116420282053
+    },
+    "Wed": {
+      "weekday_code": 3,
+      "count": 104,
+      "mean": 4548.538461538462,
+      "median": 4642.5,
+      "std": 2038.095884264969
+    },
+    "Thu": {
+      "weekday_code": 4,
+      "count": 104,
+      "mean": 4667.259615384615,
+      "median": 4721.0,
+      "std": 1939.4333172707072
+    },
+    "Fri": {
+      "weekday_code": 5,
+      "count": 104,
+      "mean": 4690.288461538462,
+      "median": 4601.5,
+      "std": 1874.624869518958
+    },
+    "Sat": {
+      "weekday_code": 6,
+      "count": 105,
+      "mean": 4550.542857142857,
+      "median": 4521.0,
+      "std": 2196.6930085076456
+    }
+  },
+  "workingday_vs_holiday": {
+    "three_way_breakdown": {
+      "holiday": {
+        "count": 21,
+        "mean": 3735.0,
+        "median": 3351.0,
+        "std": 2103.3506602561547
+      },
+      "weekend_non_holiday": {
+        "count": 210,
+        "mean": 4389.685714285714,
+        "median": 4467.5,
+        "std": 2042.5274581993492
+      },
+      "workingday": {
+        "count": 500,
+        "mean": 4584.82,
+        "median": 4582.0,
+        "std": 1878.4155828260164
+      }
+    },
+    "workingday_binary": {
+      "0": {
+        "count": 231,
+        "mean": 4330.168831168831,
+        "median": 4459.0,
+        "std": 2052.141244837551
+      },
+      "1": {
+        "count": 500,
+        "mean": 4584.82,
+        "median": 4582.0,
+        "std": 1878.4155828260164
+      }
+    },
+    "holiday_binary": {
+      "0": {
+        "count": 710,
+        "mean": 4527.104225352113,
+        "median": 4558.0,
+        "std": 1929.0139468586929
+      },
+      "1": {
+        "count": 21,
+        "mean": 3735.0,
+        "median": 3351.0,
+        "std": 2103.3506602561547
+      }
+    }
+  },
+  "weather_impact": {
+    "1: Clear/Partly Cloudy": {
+      "weathersit_code": 1,
+      "count": 463,
+      "mean": 4876.7861771058315,
+      "median": 4844.0,
+      "min": 431.0,
+      "max": 8714.0
+    },
+    "2: Mist/Cloudy": {
+      "weathersit_code": 2,
+      "count": 247,
+      "mean": 4035.862348178138,
+      "median": 4040.0,
+      "min": 605.0,
+      "max": 8362.0
+    },
+    "3: Light Snow/Rain": {
+      "weathersit_code": 3,
+      "count": 21,
+      "mean": 1803.2857142857142,
+      "median": 1817.0,
+      "min": 22.0,
+      "max": 4639.0
+    }
+  },
+  "correlations": {
+    "predictor_pearson_with_cnt": {
+      "atemp": 0.6310656998491814,
+      "temp": 0.6274940090334918,
+      "yr": 0.5667097078680869,
+      "season": 0.4061003707986361,
+      "weathersit": -0.29739123883466373,
+      "mnth": 0.27997711221927113,
+      "windspeed": -0.23454499742167004,
+      "hum": -0.10065856213715522,
+      "holiday": -0.06834771589248417,
+      "weekday": 0.06744341241063048,
+      "workingday": 0.06115606306052071
+    },
+    "temp_vs_atemp_pearson": 0.9917015532294636
+  },
+  "outliers": {
+    "cnt": {
+      "q1": 3152.0,
+      "q3": 5956.0,
+      "iqr": 2804.0,
+      "lower_bound": -1054.0,
+      "upper_bound": 10162.0,
+      "iqr_outlier_count": 0,
+      "zscore_gt3_count": 0,
+      "records": []
+    },
+    "temp": {
+      "q1": 0.3370835,
+      "q3": 0.6554165000000001,
+      "iqr": 0.3183330000000001,
+      "lower_bound": -0.14041600000000015,
+      "upper_bound": 1.1329160000000003,
+      "iqr_outlier_count": 0,
+      "zscore_gt3_count": 0,
+      "records": []
+    },
+    "atemp": {
+      "q1": 0.3378425,
+      "q3": 0.6086020000000001,
+      "iqr": 0.2707595000000001,
+      "lower_bound": -0.06829675000000018,
+      "upper_bound": 1.0147412500000002,
+      "iqr_outlier_count": 0,
+      "zscore_gt3_count": 0,
+      "records": []
+    },
+    "hum": {
+      "q1": 0.52,
+      "q3": 0.7302085,
+      "iqr": 0.21020850000000002,
+      "lower_bound": 0.20468725,
+      "upper_bound": 1.0455212500000002,
+      "iqr_outlier_count": 2,
+      "zscore_gt3_count": 2,
+      "records": [
+        {
+          "dteday": "2011-02-19",
+          "value": 0.187917,
+          "cnt": 1635,
+          "iqr_outlier": true,
+          "zscore_outlier": true
+        },
+        {
+          "dteday": "2011-03-10",
+          "value": 0.0,
+          "cnt": 623,
+          "iqr_outlier": true,
+          "zscore_outlier": true
+        }
+      ]
+    },
+    "windspeed": {
+      "q1": 0.13495,
+      "q3": 0.2332145,
+      "iqr": 0.0982645,
+      "lower_bound": -0.012446750000000034,
+      "upper_bound": 0.38061125,
+      "iqr_outlier_count": 13,
+      "zscore_gt3_count": 2,
+      "records": [
+        {
+          "dteday": "2011-02-14",
+          "value": 0.417908,
+          "cnt": 1913,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2011-02-19",
+          "value": 0.507463,
+          "cnt": 1635,
+          "iqr_outlier": true,
+          "zscore_outlier": true
+        },
+        {
+          "dteday": "2011-04-04",
+          "value": 0.385571,
+          "cnt": 3115,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2011-04-05",
+          "value": 0.388067,
+          "cnt": 1795,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2011-10-20",
+          "value": 0.422275,
+          "cnt": 4195,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-01-18",
+          "value": 0.415429,
+          "cnt": 3376,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-02-12",
+          "value": 0.409212,
+          "cnt": 1529,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-02-25",
+          "value": 0.421642,
+          "cnt": 2732,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-03-08",
+          "value": 0.441563,
+          "cnt": 5382,
+          "iqr_outlier": true,
+          "zscore_outlier": true
+        },
+        {
+          "dteday": "2012-03-09",
+          "value": 0.4148,
+          "cnt": 4569,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-03-26",
+          "value": 0.386821,
+          "cnt": 5558,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-10-28",
+          "value": 0.398008,
+          "cnt": 4459,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        },
+        {
+          "dteday": "2012-12-22",
+          "value": 0.407346,
+          "cnt": 1749,
+          "iqr_outlier": true,
+          "zscore_outlier": false
+        }
+      ]
+    }
+  },
+  "seasonality_and_autocorrelation": {
+    "by_season": {
+      "Spring": {
+        "season_code": 1,
+        "count": 181,
+        "mean": 2604.1325966850827,
+        "median": 2209.0,
+        "std": 1399.942119473515
+      },
+      "Summer": {
+        "season_code": 2,
+        "count": 184,
+        "mean": 4992.33152173913,
+        "median": 4941.5,
+        "std": 1695.9772345769074
+      },
+      "Fall": {
+        "season_code": 3,
+        "count": 188,
+        "mean": 5644.303191489362,
+        "median": 5353.5,
+        "std": 1459.8003814126969
+      },
+      "Winter": {
+        "season_code": 4,
+        "count": 178,
+        "mean": 4728.162921348315,
+        "median": 4634.5,
+        "std": 1699.615261008668
+      }
+    },
+    "cnt_autocorrelations": {
+      "lag_1": 0.8485882789471051,
+      "lag_2": 0.7846225809858639,
+      "lag_3": 0.7535406142439214,
+      "lag_7": 0.7566325495091861,
+      "lag_14": 0.738854612171553,
+      "lag_21": 0.7191701766636583,
+      "lag_30": 0.6625013746440127,
+      "lag_365": 0.6325006779800866
+    }
+  },
+  "generated_artifacts": {
+    "descriptive_stats_csv": "reports/eda_descriptive_stats.csv",
+    "validation_report_json": "reports/validation_report.json",
+    "feature_audit_csv": "reports/feature_audit.csv",
+    "figures": [
+      "reports/figures/01_cnt_distribution.png",
+      "reports/figures/02_cnt_time_series_trend.png",
+      "reports/figures/03_monthly_pattern.png",
+      "reports/figures/04_weekday_pattern.png",
+      "reports/figures/05_workingday_vs_holiday.png",
+      "reports/figures/06_weather_impact.png",
+      "reports/figures/07_correlation_heatmap.png",
+      "reports/figures/08_outliers_and_seasonality.png"
+    ]
+  }
+}

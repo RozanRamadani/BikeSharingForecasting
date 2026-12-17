@@ -1,0 +1,152 @@
+{
+  "is_valid": true,
+  "row_count": 731,
+  "col_count": 16,
+  "schema": {
+    "schema_valid": true,
+    "expected_columns": [
+      "instant",
+      "dteday",
+      "season",
+      "yr",
+      "mnth",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weathersit",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "casual",
+      "registered",
+      "cnt"
+    ],
+    "actual_columns": [
+      "instant",
+      "dteday",
+      "season",
+      "yr",
+      "mnth",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weathersit",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "casual",
+      "registered",
+      "cnt"
+    ],
+    "missing_columns": [],
+    "extra_columns": []
+  },
+  "dtypes": {
+    "instant": "int64",
+    "dteday": "datetime64[ns]",
+    "season": "int64",
+    "yr": "int64",
+    "mnth": "int64",
+    "holiday": "int64",
+    "weekday": "int64",
+    "workingday": "int64",
+    "weathersit": "int64",
+    "temp": "float64",
+    "atemp": "float64",
+    "hum": "float64",
+    "windspeed": "float64",
+    "casual": "int64",
+    "registered": "int64",
+    "cnt": "int64"
+  },
+  "missing_values": {
+    "total_missing": 0,
+    "missing_per_column": {
+      "instant": 0,
+      "dteday": 0,
+      "season": 0,
+      "yr": 0,
+      "mnth": 0,
+      "holiday": 0,
+      "weekday": 0,
+      "workingday": 0,
+      "weathersit": 0,
+      "temp": 0,
+      "atemp": 0,
+      "hum": 0,
+      "windspeed": 0,
+      "casual": 0,
+      "registered": 0,
+      "cnt": 0
+    }
+  },
+  "duplicates": {
+    "duplicate_rows_count": 0,
+    "duplicate_dates_count": 0,
+    "duplicate_dates": []
+  },
+  "temporal": {
+    "date_column": "dteday",
+    "unparseable_dates_count": 0,
+    "is_chronological": true,
+    "out_of_order_count": 0,
+    "min_date": "2011-01-01",
+    "max_date": "2012-12-31",
+    "expected_calendar_days": 731,
+    "missing_calendar_dates_count": 0,
+    "missing_calendar_dates": []
+  },
+  "values": {
+    "has_negative_values": false,
+    "negative_values_per_column": {},
+    "domain_anomalies": {
+      "hum_exact_zero": 1
+    }
+  },
+  "target": {
+    "target_present": true,
+    "target_min": 22.0,
+    "target_max": 8714.0,
+    "target_mean": 4504.3488372093025,
+    "target_median": 4548.0,
+    "target_zero_count": 0,
+    "target_negative_count": 0
+  },
+  "leakage_and_consistency": {
+    "leakage_columns_present": [
+      "casual",
+      "registered"
+    ],
+    "cnt_consistency_checked": true,
+    "cnt_equals_casual_plus_registered": true,
+    "mismatch_count": 0
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "category": "domain_anomaly",
+      "message": "Column 'hum' contains 1 exact zero value(s).",
+      "recommendation": "Evaluate in Milestone 3 whether exact zero 'hum' represents sensor dropout or valid weather; treat carefully using train-only statistics if imputed."
+    },
+    {
+      "severity": "warning",
+      "category": "leakage_guard",
+      "message": "Target-component leakage columns present in raw data: ['casual', 'registered']",
+      "recommendation": "Drop 'casual' and 'registered' prior to feature engineering, scaling, PCA, and modeling."
+    },
+    {
+      "severity": "info",
+      "category": "target_consistency",
+      "message": "Verified cnt == casual + registered across 100% of observations (0 mismatches).",
+      "recommendation": "Confirms casual and registered must remain strictly excluded from predictor features."
+    },
+    {
+      "severity": "info",
+      "category": "identifier_guard",
+      "message": "Identifier column 'instant' is present in raw data.",
+      "recommendation": "Exclude 'instant' from predictor features to prevent spurious index memorization."
+    }
+  ]
+}
